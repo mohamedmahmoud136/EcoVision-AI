@@ -1,0 +1,35 @@
+{
+  "test_source": "synthetic video made from one existing held-out test image; not external imagery",
+  "source_image": "battery\\battery105.jpg",
+  "known_test_label": "battery",
+  "frame_count": 4,
+  "timestamps_seconds": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "predictions": [
+    {
+      "predicted_class": "battery",
+      "confidence": 1.0,
+      "status": "ok"
+    },
+    {
+      "predicted_class": "battery",
+      "confidence": 1.0,
+      "status": "ok"
+    },
+    {
+      "predicted_class": "battery",
+      "confidence": 1.0,
+      "status": "ok"
+    },
+    {
+      "predicted_class": "battery",
+      "confidence": 1.0,
+      "status": "ok"
+    }
+  ],
+  "prediction_report": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\final_audit\\video_internal_smoke\\video_frame_predictions.csv"
+}

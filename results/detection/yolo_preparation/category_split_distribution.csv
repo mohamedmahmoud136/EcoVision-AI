@@ -1,0 +1,61 @@
+yolo_id,coco_id,name,train,val,test,total
+0,0,Aluminium foil,38,20,4,62
+1,1,Battery,2,0,0,2
+2,2,Aluminium blister pack,4,1,1,6
+3,3,Carded blister pack,1,0,0,1
+4,4,Other plastic bottle,36,9,5,50
+5,5,Clear plastic bottle,201,55,29,285
+6,6,Glass bottle,69,25,10,104
+7,7,Plastic bottle cap,144,40,25,209
+8,8,Metal bottle cap,51,24,5,80
+9,9,Broken glass,117,19,2,138
+10,10,Food Can,24,6,4,34
+11,11,Aerosol,7,2,1,10
+12,12,Drink can,173,34,22,229
+13,13,Toilet tube,4,1,0,5
+14,14,Other carton,64,21,8,93
+15,15,Egg carton,8,2,1,11
+16,16,Drink carton,30,10,5,45
+17,17,Corrugated carton,42,16,6,64
+18,18,Meal carton,21,6,3,30
+19,19,Pizza box,2,1,0,3
+20,20,Paper cup,49,12,6,67
+21,21,Disposable plastic cup,73,21,10,104
+22,22,Foam cup,9,3,1,13
+23,23,Glass cup,3,3,0,6
+24,24,Other plastic cup,2,0,0,2
+25,25,Food waste,6,1,1,8
+26,26,Glass jar,4,2,0,6
+27,27,Plastic lid,53,15,9,77
+28,28,Metal lid,5,2,3,10
+29,29,Other plastic,196,50,27,273
+30,30,Magazine paper,11,1,0,12
+31,31,Tissues,28,9,5,42
+32,32,Wrapping paper,9,2,1,12
+33,33,Normal paper,55,16,11,82
+34,34,Paper bag,19,6,2,27
+35,35,Plastified paper bag,0,0,0,0
+36,36,Plastic film,313,101,37,451
+37,37,Six pack rings,3,2,0,5
+38,38,Garbage bag,18,11,2,31
+39,39,Other plastic wrapper,188,47,25,260
+40,40,Single-use carrier bag,44,12,5,61
+41,41,Polypropylene bag,2,1,0,3
+42,42,Crisp packet,28,7,4,39
+43,43,Spread tub,6,2,1,9
+44,44,Tupperware,3,1,0,4
+45,45,Disposable food container,27,7,4,38
+46,46,Foam food container,10,4,1,15
+47,47,Other plastic container,4,1,1,6
+48,48,Plastic glooves,3,1,0,4
+49,49,Plastic utensils,27,7,3,37
+50,50,Pop tab,75,16,8,99
+51,51,Rope & strings,21,5,3,29
+52,52,Scrap metal,16,3,1,20
+53,53,Shoe,5,1,1,7
+54,54,Squeezable tube,5,1,1,7
+55,55,Plastic straw,114,26,17,157
+56,56,Paper straw,3,1,0,4
+57,57,Styrofoam piece,82,22,8,112
+58,58,Unlabeled litter,315,93,109,517
+59,59,Cigarette,491,120,56,667

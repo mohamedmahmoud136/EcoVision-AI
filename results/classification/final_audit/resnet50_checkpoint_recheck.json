@@ -1,0 +1,343 @@
+{
+  "checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\classification\\resnet50_best.pt",
+  "architecture": "resnet50",
+  "classes": [
+    "battery",
+    "biological",
+    "brown-glass",
+    "cardboard",
+    "clothes",
+    "green-glass",
+    "metal",
+    "paper",
+    "plastic",
+    "shoes",
+    "trash",
+    "white-glass"
+  ],
+  "label_map": {
+    "battery": 0,
+    "biological": 1,
+    "brown-glass": 2,
+    "cardboard": 3,
+    "clothes": 4,
+    "green-glass": 5,
+    "metal": 6,
+    "paper": 7,
+    "plastic": 8,
+    "shoes": 9,
+    "trash": 10,
+    "white-glass": 11
+  },
+  "eval_mode": true,
+  "gpu_device": "cuda",
+  "cpu_device": "cpu",
+  "cuda_full_test": {
+    "accuracy": 0.9783071033602723,
+    "macro_precision": 0.9717434135687636,
+    "macro_recall": 0.9739744916441854,
+    "macro_f1": 0.9726834774602587,
+    "weighted_f1": 0.9783379265902639,
+    "count": 2351,
+    "class_report": {
+      "battery": {
+        "precision": 0.9769230769230769,
+        "recall": 0.9844961240310077,
+        "f1-score": 0.9806949806949807,
+        "support": 129.0
+      },
+      "biological": {
+        "precision": 0.9647887323943662,
+        "recall": 0.9927536231884058,
+        "f1-score": 0.9785714285714285,
+        "support": 138.0
+      },
+      "brown-glass": {
+        "precision": 0.9528301886792453,
+        "recall": 1.0,
+        "f1-score": 0.9758454106280193,
+        "support": 101.0
+      },
+      "cardboard": {
+        "precision": 0.992,
+        "recall": 0.9612403100775194,
+        "f1-score": 0.9763779527559056,
+        "support": 129.0
+      },
+      "clothes": {
+        "precision": 0.9974874371859297,
+        "recall": 0.986335403726708,
+        "f1-score": 0.9918800749531543,
+        "support": 805.0
+      },
+      "green-glass": {
+        "precision": 0.9811320754716981,
+        "recall": 0.9629629629629629,
+        "f1-score": 0.9719626168224299,
+        "support": 108.0
+      },
+      "metal": {
+        "precision": 0.9624060150375939,
+        "recall": 0.9696969696969697,
+        "f1-score": 0.9660377358490566,
+        "support": 132.0
+      },
+      "paper": {
+        "precision": 0.9859154929577465,
+        "recall": 0.9459459459459459,
+        "f1-score": 0.9655172413793104,
+        "support": 148.0
+      },
+      "plastic": {
+        "precision": 0.9285714285714286,
+        "recall": 0.9512195121951219,
+        "f1-score": 0.9397590361445783,
+        "support": 123.0
+      },
+      "shoes": {
+        "precision": 0.958904109589041,
+        "recall": 0.9893992932862191,
+        "f1-score": 0.9739130434782609,
+        "support": 283.0
+      },
+      "trash": {
+        "precision": 0.9849624060150376,
+        "recall": 0.9924242424242424,
+        "f1-score": 0.9886792452830189,
+        "support": 132.0
+      },
+      "white-glass": {
+        "precision": 0.975,
+        "recall": 0.9512195121951219,
+        "f1-score": 0.9629629629629629,
+        "support": 123.0
+      },
+      "accuracy": 0.9783071033602723,
+      "macro avg": {
+        "precision": 0.9717434135687636,
+        "recall": 0.9739744916441854,
+        "f1-score": 0.9726834774602587,
+        "support": 2351.0
+      },
+      "weighted avg": {
+        "precision": 0.9786408742664394,
+        "recall": 0.9783071033602723,
+        "f1-score": 0.9783379265902639,
+        "support": 2351.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        127,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        137,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        101,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        124,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        794,
+        0,
+        0,
+        0,
+        0,
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        104,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        128,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        140,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        117,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        280,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        131,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4,
+        0,
+        1,
+        117
+      ]
+    ]
+  },
+  "cpu_single": {
+    "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+    "status": "ok",
+    "predicted_class": "battery",
+    "confidence": 0.9999973773956299,
+    "top_k": [
+      {
+        "class_name": "battery",
+        "confidence": 0.9999973773956299
+      },
+      {
+        "class_name": "brown-glass",
+        "confidence": 1.5003505495769787e-06
+      },
+      {
+        "class_name": "metal",
+        "confidence": 8.654312182443391e-07
+      }
+    ],
+    "inference_ms_per_image": 202.19880000001922
+  },
+  "fresh_process_single": {
+    "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+    "status": "ok",
+    "predicted_class": "battery",
+    "confidence": 0.9999973773956299,
+    "top_k": [
+      {
+        "class_name": "battery",
+        "confidence": 0.9999973773956299
+      },
+      {
+        "class_name": "brown-glass",
+        "confidence": 1.5003505495769787e-06
+      },
+      {
+        "class_name": "metal",
+        "confidence": 8.654312182443391e-07
+      }
+    ],
+    "inference_ms_per_image": 87.67020000004777
+  },
+  "fresh_process_matches": true
+}

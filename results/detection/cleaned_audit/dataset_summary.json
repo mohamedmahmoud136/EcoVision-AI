@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-11-29T19:33:13.359614+00:00",
+  "dataset_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-cleaned",
+  "coco_structure": {
+    "valid": true,
+    "required_keys": [
+      "images",
+      "annotations",
+      "categories"
+    ],
+    "optional_keys_present": [
+      "info",
+      "licenses",
+      "scene_annotations",
+      "scene_categories"
+    ]
+  },
+  "counts": {
+    "images_declared": 1500,
+    "annotations_declared": 4784,
+    "categories_declared": 60
+  },
+  "validation": {
+    "missing_image_files": 0,
+    "corrupt_image_files": 0,
+    "images_without_annotations": 0,
+    "valid_annotations": 4784,
+    "invalid_annotations": 0,
+    "duplicate_image_ids": 0,
+    "duplicate_image_filenames": 0,
+    "duplicate_annotation_ids": 0,
+    "invalid_category_ids": 0,
+    "invalid_bbox_format": 0,
+    "nonpositive_bbox_dimensions": 0,
+    "bbox_outside_coco_boundaries": 0,
+    "bbox_outside_actual_image_boundaries": 0,
+    "unknown_image_ids": 0,
+    "dimension_mismatches": 0,
+    "raw_dimension_mismatches": 152,
+    "error_counts": {}
+  },
+  "image_dimensions": {
+    "width_min": 842,
+    "width_max": 6000,
+    "height_min": 474,
+    "height_max": 5312
+  }
+}

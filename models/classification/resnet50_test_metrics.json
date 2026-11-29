@@ -1,0 +1,123 @@
+{
+  "accuracy": 0.9783071033602723,
+  "macro_precision": 0.9717434135687636,
+  "macro_recall": 0.9739744916441854,
+  "macro_f1": 0.9726834774602587,
+  "weighted_precision": 0.9786408742664394,
+  "weighted_recall": 0.9783071033602723,
+  "weighted_f1": 0.9783379265902639,
+  "test_images": 2351,
+  "model_forward_ms_per_image": 1.0866533815404198,
+  "classification_report": {
+    "battery": {
+      "precision": 0.9769230769230769,
+      "recall": 0.9844961240310077,
+      "f1-score": 0.9806949806949807,
+      "support": 129.0
+    },
+    "biological": {
+      "precision": 0.9647887323943662,
+      "recall": 0.9927536231884058,
+      "f1-score": 0.9785714285714285,
+      "support": 138.0
+    },
+    "brown-glass": {
+      "precision": 0.9528301886792453,
+      "recall": 1.0,
+      "f1-score": 0.9758454106280193,
+      "support": 101.0
+    },
+    "cardboard": {
+      "precision": 0.992,
+      "recall": 0.9612403100775194,
+      "f1-score": 0.9763779527559056,
+      "support": 129.0
+    },
+    "clothes": {
+      "precision": 0.9974874371859297,
+      "recall": 0.986335403726708,
+      "f1-score": 0.9918800749531543,
+      "support": 805.0
+    },
+    "green-glass": {
+      "precision": 0.9811320754716981,
+      "recall": 0.9629629629629629,
+      "f1-score": 0.9719626168224299,
+      "support": 108.0
+    },
+    "metal": {
+      "precision": 0.9624060150375939,
+      "recall": 0.9696969696969697,
+      "f1-score": 0.9660377358490566,
+      "support": 132.0
+    },
+    "paper": {
+      "precision": 0.9859154929577465,
+      "recall": 0.9459459459459459,
+      "f1-score": 0.9655172413793104,
+      "support": 148.0
+    },
+    "plastic": {
+      "precision": 0.9285714285714286,
+      "recall": 0.9512195121951219,
+      "f1-score": 0.9397590361445783,
+      "support": 123.0
+    },
+    "shoes": {
+      "precision": 0.958904109589041,
+      "recall": 0.9893992932862191,
+      "f1-score": 0.9739130434782609,
+      "support": 283.0
+    },
+    "trash": {
+      "precision": 0.9849624060150376,
+      "recall": 0.9924242424242424,
+      "f1-score": 0.9886792452830189,
+      "support": 132.0
+    },
+    "white-glass": {
+      "precision": 0.975,
+      "recall": 0.9512195121951219,
+      "f1-score": 0.9629629629629629,
+      "support": 123.0
+    },
+    "accuracy": 0.9783071033602723,
+    "macro avg": {
+      "precision": 0.9717434135687636,
+      "recall": 0.9739744916441854,
+      "f1-score": 0.9726834774602587,
+      "support": 2351.0
+    },
+    "weighted avg": {
+      "precision": 0.9786408742664394,
+      "recall": 0.9783071033602723,
+      "f1-score": 0.9783379265902639,
+      "support": 2351.0
+    }
+  },
+  "best_checkpoint_epoch": 11,
+  "best_checkpoint_phase": "finetune",
+  "best_validation_accuracy": 0.9784389823199655,
+  "best_validation_loss": 0.0811207924546604,
+  "training_seconds": 266.97107679999317,
+  "model_size_mb": 90.07596111297607,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda_version": "12.8",
+  "amp_enabled": true,
+  "config": {
+    "splits_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\splits",
+    "output_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\classification",
+    "input_size": 224,
+    "batch_size": 32,
+    "num_workers": 4,
+    "head_epochs": 4,
+    "finetune_epochs": 8,
+    "patience": 3,
+    "head_learning_rate": 0.001,
+    "finetune_learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "random_seed": 42,
+    "pretrained": true,
+    "use_amp": true
+  }
+}

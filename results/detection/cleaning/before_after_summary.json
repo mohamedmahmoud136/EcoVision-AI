@@ -1,0 +1,14 @@
+{
+  "before": {
+    "annotations": 4784,
+    "invalid_annotations": 7,
+    "dimension_mismatches_raw_decode": 152,
+    "duplicate_annotation_id_occurrences": 2
+  },
+  "after": {
+    "annotations": 4784,
+    "invalid_annotations": 0,
+    "dimension_mismatches": 0,
+    "duplicate_annotation_ids": 0
+  }
+}

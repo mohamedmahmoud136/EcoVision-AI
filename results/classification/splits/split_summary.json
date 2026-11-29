@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2026-11-28T15:14:18.356771+00:00",
+  "config": {
+    "train_ratio": 0.7,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "random_seed": 42,
+    "near_dup_dhash_max": 1,
+    "near_dup_cosine_min": 0.997,
+    "near_dup_mae_max": 0.012
+  },
+  "original_valid_images": 15515,
+  "deduplication": {
+    "intra_class_removed": 16,
+    "cross_class_excluded": 6,
+    "removed_paths": [
+      "clothes\\clothes5234.jpg",
+      "green-glass\\green-glass443.jpg",
+      "green-glass\\green-glass459.jpg",
+      "green-glass\\green-glass461.jpg",
+      "green-glass\\green-glass482.jpg",
+      "green-glass\\green-glass492.jpg",
+      "green-glass\\green-glass517.jpg",
+      "green-glass\\green-glass530.jpg",
+      "green-glass\\green-glass544.jpg",
+      "green-glass\\green-glass554.jpg",
+      "green-glass\\green-glass555.jpg",
+      "green-glass\\green-glass561.jpg",
+      "green-glass\\green-glass563.jpg",
+      "green-glass\\green-glass564.jpg",
+      "green-glass\\green-glass565.jpg",
+      "green-glass\\green-glass592.jpg"
+    ],
+    "excluded_paths": [
+      "metal\\metal459.jpg",
+      "plastic\\plastic159.jpg",
+      "plastic\\plastic556.jpg",
+      "white-glass\\white-glass129.jpg",
+      "white-glass\\white-glass412.jpg",
+      "white-glass\\white-glass761.jpg"
+    ]
+  },
+  "clean_images": 15493,
+  "total_leakage_clusters": 15420,
+  "multi_image_clusters": 39,
+  "label_encoding": {
+    "battery": 0,
+    "biological": 1,
+    "brown-glass": 2,
+    "cardboard": 3,
+    "clothes": 4,
+    "green-glass": 5,
+    "metal": 6,
+    "paper": 7,
+    "plastic": 8,
+    "shoes": 9,
+    "trash": 10,
+    "white-glass": 11
+  },
+  "class_weights": {
+    "battery": 1.3583,
+    "biological": 1.2885,
+    "brown-glass": 2.1838,
+    "cardboard": 1.4181,
+    "clothes": 0.2434,
+    "green-glass": 2.1372,
+    "metal": 1.6922,
+    "paper": 1.2026,
+    "plastic": 1.5057,
+    "shoes": 0.6517,
+    "trash": 1.8988,
+    "white-glass": 1.6641
+  },
+  "splits": {
+    "train": {
+      "total": 10823,
+      "per_class": {
+        "battery": 664,
+        "biological": 700,
+        "brown-glass": 413,
+        "cardboard": 636,
+        "clothes": 3705,
+        "green-glass": 422,
+        "metal": 533,
+        "paper": 750,
+        "plastic": 599,
+        "shoes": 1384,
+        "trash": 475,
+        "white-glass": 542
+      },
+      "unique_clusters": 10794
+    },
+    "val": {
+      "total": 2319,
+      "per_class": {
+        "battery": 152,
+        "biological": 147,
+        "brown-glass": 93,
+        "cardboard": 126,
+        "clothes": 814,
+        "green-glass": 84,
+        "metal": 103,
+        "paper": 152,
+        "plastic": 141,
+        "shoes": 310,
+        "trash": 90,
+        "white-glass": 107
+      },
+      "unique_clusters": 2313
+    },
+    "test": {
+      "total": 2351,
+      "per_class": {
+        "battery": 129,
+        "biological": 138,
+        "brown-glass": 101,
+        "cardboard": 129,
+        "clothes": 805,
+        "green-glass": 108,
+        "metal": 132,
+        "paper": 148,
+        "plastic": 123,
+        "shoes": 283,
+        "trash": 132,
+        "white-glass": 123
+      },
+      "unique_clusters": 2313
+    }
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "passed": true
+  }
+}

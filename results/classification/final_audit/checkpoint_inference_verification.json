@@ -1,0 +1,102 @@
+{
+  "resnet50": {
+    "architecture": "resnet50",
+    "class_count": 12,
+    "label_map_matches": true,
+    "model_eval_mode": true,
+    "cuda_batch_ok": true,
+    "cpu_single": {
+      "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+      "status": "ok",
+      "predicted_class": "battery",
+      "confidence": 0.9999973773956299,
+      "top_k": [
+        {
+          "class_name": "battery",
+          "confidence": 0.9999973773956299
+        },
+        {
+          "class_name": "brown-glass",
+          "confidence": 1.5003505495769787e-06
+        },
+        {
+          "class_name": "metal",
+          "confidence": 8.654312182443391e-07
+        }
+      ],
+      "inference_ms_per_image": 113.69960000001811
+    },
+    "fresh_process": {
+      "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+      "status": "ok",
+      "predicted_class": "battery",
+      "confidence": 0.9999973773956299,
+      "top_k": [
+        {
+          "class_name": "battery",
+          "confidence": 0.9999973773956299
+        },
+        {
+          "class_name": "brown-glass",
+          "confidence": 1.5003505495769787e-06
+        },
+        {
+          "class_name": "metal",
+          "confidence": 8.654312182443391e-07
+        }
+      ],
+      "inference_ms_per_image": 73.13579999981812
+    },
+    "fresh_process_matches": true
+  },
+  "efficientnet_b0": {
+    "architecture": "efficientnet_b0",
+    "class_count": 12,
+    "label_map_matches": true,
+    "model_eval_mode": true,
+    "cuda_batch_ok": true,
+    "cpu_single": {
+      "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+      "status": "ok",
+      "predicted_class": "battery",
+      "confidence": 0.9998109936714172,
+      "top_k": [
+        {
+          "class_name": "battery",
+          "confidence": 0.9998109936714172
+        },
+        {
+          "class_name": "brown-glass",
+          "confidence": 7.794306293362752e-05
+        },
+        {
+          "class_name": "trash",
+          "confidence": 6.277755164774135e-05
+        }
+      ],
+      "inference_ms_per_image": 70.64579999996567
+    },
+    "fresh_process": {
+      "image_path": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification\\battery\\battery105.jpg",
+      "status": "ok",
+      "predicted_class": "battery",
+      "confidence": 0.9998109936714172,
+      "top_k": [
+        {
+          "class_name": "battery",
+          "confidence": 0.9998109936714172
+        },
+        {
+          "class_name": "brown-glass",
+          "confidence": 7.794306293362752e-05
+        },
+        {
+          "class_name": "trash",
+          "confidence": 6.277755164774135e-05
+        }
+      ],
+      "inference_ms_per_image": 46.96630000034929
+    },
+    "fresh_process_matches": true
+  }
+}

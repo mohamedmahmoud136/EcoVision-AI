@@ -1,0 +1,61 @@
+category_id,category_name,annotation_count,valid_annotation_count
+59,Cigarette,667,649
+58,Unlabeled litter,517,495
+36,Plastic film,451,443
+5,Clear plastic bottle,285,276
+29,Other plastic,273,251
+39,Other plastic wrapper,260,247
+12,Drink can,229,224
+7,Plastic bottle cap,209,202
+55,Plastic straw,157,154
+9,Broken glass,138,132
+57,Styrofoam piece,112,108
+21,Disposable plastic cup,104,102
+6,Glass bottle,104,102
+50,Pop tab,99,99
+14,Other carton,93,88
+33,Normal paper,82,80
+8,Metal bottle cap,80,80
+27,Plastic lid,77,77
+20,Paper cup,67,64
+17,Corrugated carton,64,64
+0,Aluminium foil,62,60
+40,Single-use carrier bag,61,53
+4,Other plastic bottle,50,45
+16,Drink carton,45,43
+31,Tissues,42,39
+42,Crisp packet,39,38
+45,Disposable food container,38,38
+49,Plastic utensils,37,36
+10,Food Can,34,34
+38,Garbage bag,31,30
+18,Meal carton,30,29
+51,Rope & strings,29,28
+34,Paper bag,27,24
+52,Scrap metal,20,19
+46,Foam food container,15,15
+22,Foam cup,13,12
+30,Magazine paper,12,12
+32,Wrapping paper,12,9
+15,Egg carton,11,11
+11,Aerosol,10,10
+28,Metal lid,10,10
+43,Spread tub,9,9
+25,Food waste,8,8
+54,Squeezable tube,7,7
+53,Shoe,7,7
+47,Other plastic container,6,5
+23,Glass cup,6,6
+26,Glass jar,6,6
+2,Aluminium blister pack,6,6
+13,Toilet tube,5,5
+37,Six pack rings,5,5
+44,Tupperware,4,4
+48,Plastic glooves,4,4
+56,Paper straw,4,4
+41,Polypropylene bag,3,3
+19,Pizza box,3,3
+1,Battery,2,2
+24,Other plastic cup,2,2
+3,Carded blister pack,1,1
+35,Plastified paper bag,0,0

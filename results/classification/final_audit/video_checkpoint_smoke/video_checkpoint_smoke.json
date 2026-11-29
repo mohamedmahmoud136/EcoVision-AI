@@ -1,0 +1,80 @@
+[
+  {
+    "model": "resnet50",
+    "source": "synthetic clip from one known held-out dataset image; not external footage",
+    "source_image": "battery\\battery105.jpg",
+    "known_test_class": "battery",
+    "frame_count": 4,
+    "rows": [
+      {
+        "timestamp_seconds": 0.0,
+        "model": "resnet50",
+        "predicted_class": "battery",
+        "confidence": 1.0,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 0.5,
+        "model": "resnet50",
+        "predicted_class": "battery",
+        "confidence": 1.0,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 1.0,
+        "model": "resnet50",
+        "predicted_class": "battery",
+        "confidence": 1.0,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 1.5,
+        "model": "resnet50",
+        "predicted_class": "battery",
+        "confidence": 1.0,
+        "status": "ok"
+      }
+    ],
+    "csv": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\final_audit\\video_checkpoint_smoke\\resnet50\\video_frame_predictions.csv",
+    "annotated_video": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\final_audit\\video_checkpoint_smoke\\resnet50\\annotated_video.mp4"
+  },
+  {
+    "model": "efficientnet_b0",
+    "source": "synthetic clip from one known held-out dataset image; not external footage",
+    "source_image": "battery\\battery105.jpg",
+    "known_test_class": "battery",
+    "frame_count": 4,
+    "rows": [
+      {
+        "timestamp_seconds": 0.0,
+        "model": "efficientnet_b0",
+        "predicted_class": "battery",
+        "confidence": 0.99951171875,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 0.5,
+        "model": "efficientnet_b0",
+        "predicted_class": "battery",
+        "confidence": 0.99951171875,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 1.0,
+        "model": "efficientnet_b0",
+        "predicted_class": "battery",
+        "confidence": 0.99951171875,
+        "status": "ok"
+      },
+      {
+        "timestamp_seconds": 1.5,
+        "model": "efficientnet_b0",
+        "predicted_class": "battery",
+        "confidence": 0.99951171875,
+        "status": "ok"
+      }
+    ],
+    "csv": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\final_audit\\video_checkpoint_smoke\\efficientnet_b0\\video_frame_predictions.csv",
+    "annotated_video": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\classification\\final_audit\\video_checkpoint_smoke\\efficientnet_b0\\annotated_video.mp4"
+  }
+]

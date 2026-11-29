@@ -1,0 +1,13 @@
+,battery,biological,brown-glass,cardboard,clothes,green-glass,metal,paper,plastic,shoes,trash,white-glass
+battery,127,0,0,0,0,0,1,0,0,0,1,0
+biological,0,137,1,0,0,0,0,0,0,0,0,0
+brown-glass,0,0,101,0,0,0,0,0,0,0,0,0
+cardboard,1,1,0,124,0,0,1,0,2,0,0,0
+clothes,0,0,0,0,794,0,0,0,0,11,0,0
+green-glass,0,1,2,0,0,104,1,0,0,0,0,0
+metal,0,0,2,0,0,0,128,0,0,1,0,1
+paper,1,2,0,1,1,0,1,140,2,0,0,0
+plastic,1,0,0,0,0,0,1,2,117,0,0,2
+shoes,0,1,0,0,1,0,0,0,1,280,0,0
+trash,0,0,0,0,0,1,0,0,0,0,131,0
+white-glass,0,0,0,0,0,1,0,0,4,0,1,117

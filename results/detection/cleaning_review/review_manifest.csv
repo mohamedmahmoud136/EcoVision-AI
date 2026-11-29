@@ -1,0 +1,13 @@
+group,image_id,annotation_ids,source_file,review_image
+correctly_aligned,0,1,batch_1/000006.jpg,correctly_aligned_image_0_annotations_1.png
+correctly_aligned,1,2|3,batch_1/000008.jpg,correctly_aligned_image_1_annotations_2_3.png
+correctly_aligned,2,4|5,batch_1/000010.jpg,correctly_aligned_image_2_annotations_4_5.png
+correctly_aligned,3,6|7|8|9,batch_1/000019.jpg,correctly_aligned_image_3_annotations_6_7_8_9.png
+exif_orientation_cases,228,754,batch_11/000027.jpg,exif_orientation_cases_image_228_annotations_754.png
+exif_orientation_cases,229,755|756|757|758|759|760|761|762|763|764|765,batch_11/000028.jpg,exif_orientation_cases_image_229_annotations_755_756_757_758_759.png
+exif_orientation_cases,230,766|767,batch_11/000029.jpg,exif_orientation_cases_image_230_annotations_766_767.png
+exif_orientation_cases,231,768,batch_11/000030.jpg,exif_orientation_cases_image_231_annotations_768.png
+outside_boundary_candidates,109,369|370|371,batch_10/000008.jpg,outside_boundary_candidates_image_109_annotations_369_370_371.png
+outside_boundary_candidates,112,376|377|378|379|380|381|382|383|384|385|386|387|388|389,batch_10/000011.jpg,outside_boundary_candidates_image_112_annotations_376_377_378_379_380.png
+outside_boundary_candidates,209,707|708|709,batch_11/000008.jpg,outside_boundary_candidates_image_209_annotations_707_708_709.png
+outside_boundary_candidates,278,858|859,batch_11/000077.jpg,outside_boundary_candidates_image_278_annotations_858_859.png

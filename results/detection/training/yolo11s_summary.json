@@ -1,0 +1,52 @@
+{
+  "model_name": "yolo11s",
+  "weights": "yolo11s.pt",
+  "config": {
+    "model_name": "yolo11s",
+    "weights": "yolo11s.pt",
+    "data_yaml": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-yolo\\data.yaml",
+    "models_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection",
+    "results_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\detection\\training",
+    "imgsz": 640,
+    "epochs": 100,
+    "batch": 8,
+    "device": 0,
+    "workers": 2,
+    "seed": 42,
+    "patience": 20,
+    "pretrained": true,
+    "deterministic": true
+  },
+  "batch_size_used": 8,
+  "epochs_completed": 100,
+  "training_duration_sec": 3956.79,
+  "best_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11s\\weights\\best.pt",
+  "last_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11s\\weights\\last.pt",
+  "prediction_visualizations_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11s_test_predictions",
+  "per_class_test_csv": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\detection\\training\\yolo11s_per_class_test_metrics.csv",
+  "model_size_mb": 18.313,
+  "parameters": 9451012,
+  "failed_runs": [],
+  "val_metrics": {
+    "map50": 0.19807146905110448,
+    "map50_95": 0.1642169973070323,
+    "precision": 0.5157588441610839,
+    "recall": 0.1991482010387425,
+    "inference_ms": 6.522124333375055,
+    "preprocess_ms": 0.7827453332962856,
+    "postprocess_ms": 1.3651669999914398
+  },
+  "test_metrics": {
+    "map50": 0.24452074945358226,
+    "map50_95": 0.20494780408803173,
+    "precision": 0.6549201033147978,
+    "recall": 0.19076311868738327,
+    "inference_ms": 7.167047999998128,
+    "preprocess_ms": 0.8913193333379847,
+    "postprocess_ms": 1.2100586666929303
+  },
+  "test_class_support_breakdown": {
+    "has_test_support": 46,
+    "no_test_samples_no_predictions": 14
+  }
+}

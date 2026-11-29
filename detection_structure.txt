@@ -1,0 +1,20 @@
+Folder PATH listing
+Volume serial number is B600-F91F
+M:\INSTANT\SPTINTS\SPRINT2\SMART-WASTE-AI\DATASETS\DETECTION
+\---taco-trash-dataset
+    \---data
+        +---batch_1
+        +---batch_10
+        +---batch_11
+        +---batch_12
+        +---batch_13
+        +---batch_14
+        +---batch_15
+        +---batch_2
+        +---batch_3
+        +---batch_4
+        +---batch_5
+        +---batch_6
+        +---batch_7
+        +---batch_8
+        \---batch_9

@@ -1,0 +1,61 @@
+class_id,class_name,support_status,test_gt_instances,test_gt_images,test_pred_instances,ap50,ap50_95
+0,Aluminium foil,has_test_support,4,4,4,0.34998751976037934,0.07100840336134454
+1,Battery,no_test_samples_no_predictions,0,0,0,,
+2,Aluminium blister pack,has_test_support,1,1,0,0.0,0.0
+3,Carded blister pack,no_test_samples_no_predictions,0,0,0,,
+4,Other plastic bottle,has_test_support,5,4,4,0.4801980198019802,0.4801980198019802
+5,Clear plastic bottle,has_test_support,29,22,22,0.4619382270267222,0.40253024882728916
+6,Glass bottle,has_test_support,10,7,5,0.624578513926159,0.5379304154714537
+7,Plastic bottle cap,has_test_support,25,18,17,0.29575176512321555,0.15025432421432705
+8,Metal bottle cap,has_test_support,5,5,2,0.2942008486562942,0.2766619519094767
+9,Broken glass,has_test_support,2,2,1,0.12623762376237624,0.07574257425742574
+10,Food Can,has_test_support,4,2,6,0.6905940594059405,0.5358910891089108
+11,Aerosol,has_test_support,1,1,1,0.3333333333333334,0.3333333333333334
+12,Drink can,has_test_support,22,15,17,0.3725055063656318,0.3280653977308928
+13,Toilet tube,no_test_samples_no_predictions,0,0,0,,
+14,Other carton,has_test_support,8,8,3,0.18486991556298488,0.18486991556298488
+15,Egg carton,has_test_support,1,1,0,0.0,0.0
+16,Drink carton,has_test_support,5,4,1,0.0965896589658966,0.07574440777411075
+17,Corrugated carton,has_test_support,6,4,3,0.4374674309536217,0.40607955532395346
+18,Meal carton,has_test_support,3,3,1,0.0,0.0
+19,Pizza box,no_test_samples_no_predictions,0,0,0,,
+20,Paper cup,has_test_support,6,6,4,0.19356435643564354,0.19103960396039601
+21,Disposable plastic cup,has_test_support,10,9,6,0.30619151040409337,0.25632905489497493
+22,Foam cup,has_test_support,1,1,1,0.0,0.0
+23,Glass cup,no_test_samples_no_predictions,0,0,0,,
+24,Other plastic cup,no_test_samples_no_predictions,0,0,0,,
+25,Food waste,has_test_support,1,1,0,0.0,0.0
+26,Glass jar,no_test_samples_no_predictions,0,0,0,,
+27,Plastic lid,has_test_support,9,7,3,0.1519040365575019,0.1362511362798811
+28,Metal lid,has_test_support,3,1,0,0.0,0.0
+29,Other plastic,has_test_support,27,17,13,0.01479454591507401,0.012448692164937708
+30,Magazine paper,no_test_samples_no_predictions,0,0,0,,
+31,Tissues,has_test_support,5,4,2,0.11386138613861387,0.10247524752475248
+32,Wrapping paper,has_test_support,1,1,0,0.09999999999999998,0.09999999999999998
+33,Normal paper,has_test_support,11,7,1,0.21951639160403744,0.18645439287134746
+34,Paper bag,has_test_support,2,2,3,1.0,0.8252475247524753
+35,Plastified paper bag,no_test_samples_no_predictions,0,0,0,,
+36,Plastic film,has_test_support,37,28,37,0.21547332867154986,0.15054344929932637
+37,Six pack rings,no_test_samples_no_predictions,0,0,0,,
+38,Garbage bag,has_test_support,2,2,0,0.0,0.0
+39,Other plastic wrapper,has_test_support,25,18,20,0.11211573354946566,0.07132702083817129
+40,Single-use carrier bag,has_test_support,5,5,3,0.5628134241995628,0.36479362221936473
+41,Polypropylene bag,no_test_samples_no_predictions,0,0,0,,
+42,Crisp packet,has_test_support,4,3,1,0.036067892503536064,0.033631220264883625
+43,Spread tub,has_test_support,1,1,0,0.0,0.0
+44,Tupperware,no_test_samples_no_predictions,0,0,0,,
+45,Disposable food container,has_test_support,4,4,1,0.25742574257425743,0.2574257425742575
+46,Foam food container,has_test_support,1,1,1,1.0,1.0
+47,Other plastic container,has_test_support,1,1,0,0.0,0.0
+48,Plastic glooves,no_test_samples_no_predictions,0,0,0,,
+49,Plastic utensils,has_test_support,3,3,0,0.15385277658200597,0.13951786482996123
+50,Pop tab,has_test_support,8,7,2,0.2587557263189006,0.23194916506576035
+51,Rope & strings,has_test_support,3,3,1,0.0102010201020102,0.00102010201020102
+52,Scrap metal,has_test_support,1,1,0,0.0,0.0
+53,Shoe,has_test_support,1,1,1,1.0,0.9
+54,Squeezable tube,has_test_support,1,1,0,0.0,0.0
+55,Plastic straw,has_test_support,17,11,6,0.2533455904225817,0.18499267837231484
+56,Paper straw,no_test_samples_no_predictions,0,0,0,,
+57,Styrofoam piece,has_test_support,8,8,2,0.3982898289828982,0.34386063606360634
+58,Unlabeled litter,has_test_support,109,27,28,0.10441972774577961,0.05777514468576768
+59,Cigarette,has_test_support,56,23,7,0.0371090335127371,0.022207052699597076

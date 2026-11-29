@@ -1,0 +1,32 @@
+# Python / Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets (excluded from repository)
+datasets/
+
+# Temporary / Base Pretrained Weights (keep trained best.pt checkpoints)
+models/classification/.torch_hub/
+models/detection/*/weights/last.pt
+/yolo11n.pt
+/yolo11s.pt
+
+# OS / Editor / Local Agent Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+.claude/
+
+# Local application runtime analytics (contains no uploaded media)
+results/application_analytics.sqlite3*

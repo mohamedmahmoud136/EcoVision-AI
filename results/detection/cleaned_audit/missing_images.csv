@@ -1,0 +1,1 @@
+image_id,file_name,coco_width,coco_height,image_path,is_missing,is_corrupt,error,raw_width,raw_height,exif_orientation,actual_width,actual_height,dimensions_match_coco,annotation_count

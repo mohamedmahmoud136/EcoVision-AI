@@ -1,0 +1,12 @@
+{
+  "checkpoint": "models\\classification\\resnet50_best.pt",
+  "architecture": "resnet50",
+  "device": "cuda",
+  "test_images_requested": 2351,
+  "valid_images": 2351,
+  "invalid_images": 0,
+  "top1_accuracy": 0.9783071033602723,
+  "top3_accuracy": 0.9970225435984688,
+  "mean_confidence": 0.9843825807169821,
+  "examples_per_status": 12
+}

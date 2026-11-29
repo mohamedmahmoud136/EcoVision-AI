@@ -1,0 +1,169 @@
+{
+  "generated_at_utc": "2026-11-28T14:34:36.121680+00:00",
+  "total_valid_images": 15515,
+  "dataset_rgb_normalization": {
+    "mean": [
+      0.658,
+      0.6162,
+      0.5856
+    ],
+    "std": [
+      0.2162,
+      0.2159,
+      0.2201
+    ]
+  },
+  "quality_outliers": {
+    "low_res_lt_150px": 119,
+    "tiny_file_lt_3kb": 859,
+    "low_sharpness_lt_50": 298,
+    "high_white_bg_ge_50pct": 3063
+  },
+  "duplicate_refinement": {
+    "exact_byte_groups": 18,
+    "cross_class_exact_groups": 3,
+    "dhash_candidates": 3512,
+    "cosine_min": 0.992,
+    "mae_max": 0.045,
+    "verified_near_dup_pairs": 1739,
+    "verified_cross_class_pairs": 297,
+    "filtered_false_positives": 1773,
+    "total_clusters": 15175,
+    "multi_image_clusters": 141,
+    "cross_class_clusters": 12
+  },
+  "per_class_summary": [
+    {
+      "class_name": "battery",
+      "count": 945,
+      "unique_clusters": 917,
+      "white_bg_median": 0.5913,
+      "brightness_mean": 0.7414,
+      "saturation_mean": 0.0969,
+      "sharpness_median": 783.0,
+      "top_resolution": "225x225",
+      "top_resolution_pct": 40.21
+    },
+    {
+      "class_name": "biological",
+      "count": 985,
+      "unique_clusters": 977,
+      "white_bg_median": 0.0025,
+      "brightness_mean": 0.5686,
+      "saturation_mean": 0.4067,
+      "sharpness_median": 559.11,
+      "top_resolution": "275x183",
+      "top_resolution_pct": 20.71
+    },
+    {
+      "class_name": "brown-glass",
+      "count": 607,
+      "unique_clusters": 585,
+      "white_bg_median": 0.1584,
+      "brightness_mean": 0.6882,
+      "saturation_mean": 0.2341,
+      "sharpness_median": 385.44,
+      "top_resolution": "225x225",
+      "top_resolution_pct": 29.65
+    },
+    {
+      "class_name": "cardboard",
+      "count": 891,
+      "unique_clusters": 885,
+      "white_bg_median": 0.0034,
+      "brightness_mean": 0.6688,
+      "saturation_mean": 0.2808,
+      "sharpness_median": 306.78,
+      "top_resolution": "512x384",
+      "top_resolution_pct": 45.23
+    },
+    {
+      "class_name": "clothes",
+      "count": 5325,
+      "unique_clusters": 5314,
+      "white_bg_median": 0.0001,
+      "brightness_mean": 0.4969,
+      "saturation_mean": 0.2877,
+      "sharpness_median": 956.28,
+      "top_resolution": "400x533",
+      "top_resolution_pct": 46.08
+    },
+    {
+      "class_name": "green-glass",
+      "count": 629,
+      "unique_clusters": 565,
+      "white_bg_median": 0.129,
+      "brightness_mean": 0.7021,
+      "saturation_mean": 0.2532,
+      "sharpness_median": 341.16,
+      "top_resolution": "225x225",
+      "top_resolution_pct": 21.94
+    },
+    {
+      "class_name": "metal",
+      "count": 769,
+      "unique_clusters": 765,
+      "white_bg_median": 0.0114,
+      "brightness_mean": 0.6929,
+      "saturation_mean": 0.1283,
+      "sharpness_median": 682.84,
+      "top_resolution": "512x384",
+      "top_resolution_pct": 53.32
+    },
+    {
+      "class_name": "paper",
+      "count": 1050,
+      "unique_clusters": 1027,
+      "white_bg_median": 0.0108,
+      "brightness_mean": 0.6582,
+      "saturation_mean": 0.1592,
+      "sharpness_median": 2059.26,
+      "top_resolution": "512x384",
+      "top_resolution_pct": 56.57
+    },
+    {
+      "class_name": "plastic",
+      "count": 865,
+      "unique_clusters": 847,
+      "white_bg_median": 0.0017,
+      "brightness_mean": 0.7199,
+      "saturation_mean": 0.1373,
+      "sharpness_median": 385.64,
+      "top_resolution": "512x384",
+      "top_resolution_pct": 55.26
+    },
+    {
+      "class_name": "shoes",
+      "count": 1977,
+      "unique_clusters": 1956,
+      "white_bg_median": 0.0594,
+      "brightness_mean": 0.6439,
+      "saturation_mean": 0.1758,
+      "sharpness_median": 663.61,
+      "top_resolution": "225x225",
+      "top_resolution_pct": 18.77
+    },
+    {
+      "class_name": "trash",
+      "count": 697,
+      "unique_clusters": 619,
+      "white_bg_median": 0.6587,
+      "brightness_mean": 0.8734,
+      "saturation_mean": 0.0806,
+      "sharpness_median": 143.24,
+      "top_resolution": "225x225",
+      "top_resolution_pct": 44.05
+    },
+    {
+      "class_name": "white-glass",
+      "count": 775,
+      "unique_clusters": 736,
+      "white_bg_median": 0.1076,
+      "brightness_mean": 0.7871,
+      "saturation_mean": 0.0798,
+      "sharpness_median": 325.03,
+      "top_resolution": "512x384",
+      "top_resolution_pct": 36.13
+    }
+  ]
+}

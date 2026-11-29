@@ -1,0 +1,72 @@
+{
+  "generated_at_utc": "2026-11-29T19:52:27.827649+00:00",
+  "source_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-cleaned",
+  "output_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-yolo",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.2,
+    "test": 0.1
+  },
+  "num_classes": 60,
+  "image_materialization": {
+    "existing": 1500
+  },
+  "splits": {
+    "train": {
+      "images": 1050,
+      "annotations": 3363,
+      "categories_present": 59,
+      "absent_categories": [
+        "Plastified paper bag"
+      ]
+    },
+    "val": {
+      "images": 300,
+      "annotations": 927,
+      "categories_present": 56,
+      "absent_categories": [
+        "Battery",
+        "Carded blister pack",
+        "Other plastic cup",
+        "Plastified paper bag"
+      ]
+    },
+    "test": {
+      "images": 150,
+      "annotations": 494,
+      "categories_present": 46,
+      "absent_categories": [
+        "Battery",
+        "Carded blister pack",
+        "Toilet tube",
+        "Pizza box",
+        "Glass cup",
+        "Other plastic cup",
+        "Glass jar",
+        "Magazine paper",
+        "Plastified paper bag",
+        "Six pack rings",
+        "Polypropylene bag",
+        "Tupperware",
+        "Plastic glooves",
+        "Paper straw"
+      ]
+    }
+  },
+  "validation": {
+    "passed": true,
+    "duplicate_image_ids_across_splits": 0,
+    "duplicate_paths_across_splits": 0,
+    "missing_images": 0,
+    "missing_labels": 0,
+    "orphan_labels": 0,
+    "invalid_class_ids": 0,
+    "out_of_range_coords": 0,
+    "nonpositive_dims": 0,
+    "total_coco_boxes": 4784,
+    "total_yolo_boxes": 4784,
+    "max_bbox_pixel_error": 3.7e-05
+  },
+  "visual_samples": 5
+}

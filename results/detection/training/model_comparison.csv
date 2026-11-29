@@ -1,0 +1,3 @@
+model,best_checkpoint,val_map50,val_map50_95,test_map50,test_map50_95,test_precision,test_recall,inference_ms_per_image,model_size_mb,parameters,training_duration_sec,batch_size_used,epochs_completed
+yolo11n,M:\instant\sptints\sprint2\Smart-Waste-AI\models\detection\yolo11n\weights\best.pt,0.181048,0.146111,0.222459,0.189102,0.505388,0.206098,5.713,5.25,2619220,3697.69,8,67
+yolo11s,M:\instant\sptints\sprint2\Smart-Waste-AI\models\detection\yolo11s\weights\best.pt,0.198071,0.164217,0.244521,0.204948,0.65492,0.190763,7.167,18.31,9451012,3956.79,8,100

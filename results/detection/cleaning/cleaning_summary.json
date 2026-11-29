@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-11-29T19:33:26.123791+00:00",
+  "source_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-trash-dataset",
+  "cleaned_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-cleaned",
+  "image_materialization": {
+    "existing": 1500
+  },
+  "investigation": {
+    "dimension_mismatch_images": 152,
+    "exif_normalized_matches": 1500,
+    "coordinate_scaling_applied": false,
+    "classification": "COCO dimensions and coordinates align with EXIF-normalized display dimensions."
+  },
+  "counts": {
+    "original_images": 1500,
+    "original_annotations": 4784,
+    "retained_annotations": 4784,
+    "corrected_annotations": 9,
+    "boundary_repairs": 7,
+    "annotation_id_repairs": 2,
+    "excluded_annotations": 0,
+    "images_requiring_manual_review": 0,
+    "original_categories": 60,
+    "cleaned_categories": 60
+  },
+  "re_audit": {
+    "remaining_validation_errors": 0,
+    "dimension_mismatches": 0,
+    "duplicate_annotation_ids": 0,
+    "all_images_present": true
+  }
+}

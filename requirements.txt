@@ -1,0 +1,17 @@
+# Python 3.14; CUDA 12.8 wheels for the existing RTX 4060 environment.
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==2.5.1
+pandas==3.0.5
+matplotlib==3.11.1
+seaborn==0.13.2
+pillow==12.3.0
+opencv-python-headless==5.0.0.93
+scikit-learn==1.9.0
+jupyter==1.1.1
+streamlit==1.61.1
+pytest==9.1.1
+ultralytics==8.4.221
+imageio-ffmpeg==0.8.2

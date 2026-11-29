@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "model": "resnet50",
+      "accuracy": 0.9783071033602723,
+      "macro_f1": 0.9726834774602587,
+      "weighted_f1": 0.9783379265902639,
+      "training_seconds": 266.97107679999317,
+      "test_gpu_total_seconds": 11.544382900000073,
+      "test_gpu_ms_per_image": 4.910413823904753,
+      "model_size_mb": 90.07596111297607,
+      "test_images": 2351
+    },
+    {
+      "model": "efficientnet_b0",
+      "accuracy": 0.968949383241174,
+      "macro_f1": 0.9580445256722795,
+      "weighted_f1": 0.9688725795894785,
+      "training_seconds": 422.3208181,
+      "test_gpu_total_seconds": 18.266277499999887,
+      "test_gpu_ms_per_image": 7.769577839217306,
+      "model_size_mb": 15.636418342590332,
+      "test_images": 2351
+    }
+  ],
+  "best_by_macro_f1": "resnet50",
+  "paired_prediction_agreement": 0.9715014887282007,
+  "test_manifest": "results/classification/splits/test.csv",
+  "test_manifest_count": 2351,
+  "test_selection_or_tuning": "No; both checkpoints were selected on validation data."
+}

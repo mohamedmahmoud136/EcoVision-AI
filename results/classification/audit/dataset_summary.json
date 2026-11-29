@@ -1,0 +1,188 @@
+{
+  "generated_at_utc": "2026-11-28T13:54:01.058533+00:00",
+  "dataset_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\classification\\Garbage Classification\\garbage_classification",
+  "total_files_scanned": 15515,
+  "structure": {
+    "class_names": [
+      "battery",
+      "biological",
+      "brown-glass",
+      "cardboard",
+      "clothes",
+      "green-glass",
+      "metal",
+      "paper",
+      "plastic",
+      "shoes",
+      "trash",
+      "white-glass"
+    ],
+    "top_level_files": [],
+    "nested_dirs": [],
+    "unusual_files": []
+  },
+  "integrity": {
+    "valid_images": 15515,
+    "corrupt_images": 0,
+    "zero_byte_files": 0,
+    "non_default_exif_orientation_count": 0,
+    "corrupt_file_list": []
+  },
+  "formats": {
+    "extensions": {
+      ".jpg": 15515
+    },
+    "decoded_formats": {
+      "JPEG": 15481,
+      "PNG": 34
+    },
+    "color_modes": {
+      "RGB": 15481,
+      "P": 34
+    }
+  },
+  "dimensions": {
+    "width": {
+      "min": 51.0,
+      "median": 400.0,
+      "mean": 349.82,
+      "max": 888.0
+    },
+    "height": {
+      "min": 100.0,
+      "median": 384.0,
+      "mean": 351.71,
+      "max": 936.0
+    },
+    "aspect_ratio": {
+      "min": 0.13,
+      "median": 1.0,
+      "mean": 1.08,
+      "max": 5.02
+    },
+    "file_size_kb": {
+      "min": 1.05,
+      "median": 12.76,
+      "mean": 15.77,
+      "max": 85.66
+    },
+    "top_10_resolutions": {
+      "400x533": 2590,
+      "512x384": 2358,
+      "225x225": 2004,
+      "400x534": 1077,
+      "275x183": 691,
+      "259x194": 550,
+      "533x400": 388,
+      "400x711": 300,
+      "194x259": 230,
+      "534x400": 163
+    }
+  },
+  "imbalance": {
+    "total_images": 15515,
+    "num_classes": 12,
+    "min_class": {
+      "name": "brown-glass",
+      "count": 607
+    },
+    "max_class": {
+      "name": "clothes",
+      "count": 5325
+    },
+    "mean_per_class": 1292.92,
+    "median_per_class": 878.0,
+    "std_per_class": 1319.58,
+    "imbalance_ratio_max_min": 8.77,
+    "normalized_shannon_entropy": 0.8761,
+    "per_class": [
+      {
+        "class_name": "battery",
+        "count": 945,
+        "percentage": 6.09
+      },
+      {
+        "class_name": "biological",
+        "count": 985,
+        "percentage": 6.35
+      },
+      {
+        "class_name": "brown-glass",
+        "count": 607,
+        "percentage": 3.91
+      },
+      {
+        "class_name": "cardboard",
+        "count": 891,
+        "percentage": 5.74
+      },
+      {
+        "class_name": "clothes",
+        "count": 5325,
+        "percentage": 34.32
+      },
+      {
+        "class_name": "green-glass",
+        "count": 629,
+        "percentage": 4.05
+      },
+      {
+        "class_name": "metal",
+        "count": 769,
+        "percentage": 4.96
+      },
+      {
+        "class_name": "paper",
+        "count": 1050,
+        "percentage": 6.77
+      },
+      {
+        "class_name": "plastic",
+        "count": 865,
+        "percentage": 5.58
+      },
+      {
+        "class_name": "shoes",
+        "count": 1977,
+        "percentage": 12.74
+      },
+      {
+        "class_name": "trash",
+        "count": 697,
+        "percentage": 4.49
+      },
+      {
+        "class_name": "white-glass",
+        "count": 775,
+        "percentage": 5.0
+      }
+    ]
+  },
+  "duplicates": {
+    "exact_byte": {
+      "group_count": 18,
+      "total_files_in_groups": 37,
+      "excess_copies": 19,
+      "cross_class_groups": 3
+    },
+    "exact_pixel": {
+      "group_count": 18,
+      "total_files_in_groups": 37,
+      "excess_copies": 19,
+      "cross_class_groups": 3
+    },
+    "near_dhash": {
+      "max_distance": 4,
+      "pair_count": 3512,
+      "cross_class_pairs": 1355,
+      "exact_pixel_match_pairs": 0,
+      "distance_breakdown": {
+        "0": 148,
+        "1": 314,
+        "2": 714,
+        "3": 936,
+        "4": 1400
+      }
+    }
+  }
+}

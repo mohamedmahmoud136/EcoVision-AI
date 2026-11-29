@@ -1,0 +1,53 @@
+{
+  "model_name": "yolo11n",
+  "weights": "yolo11n.pt",
+  "config": {
+    "model_name": "yolo11n",
+    "weights": "yolo11n.pt",
+    "data_yaml": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\datasets\\detection\\taco-yolo\\data.yaml",
+    "models_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection",
+    "results_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\detection\\training",
+    "imgsz": 640,
+    "epochs": 100,
+    "batch": 8,
+    "device": 0,
+    "workers": 2,
+    "seed": 42,
+    "patience": 20,
+    "pretrained": true,
+    "deterministic": true
+  },
+  "batch_size_used": 8,
+  "epochs_completed": 67,
+  "training_duration_sec": 3697.69,
+  "best_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11n\\weights\\best.pt",
+  "last_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11n\\weights\\last.pt",
+  "prediction_visualizations_dir": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11n_test_predictions",
+  "per_class_test_csv": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\results\\detection\\training\\yolo11n_per_class_test_metrics.csv",
+  "model_size_mb": 5.254,
+  "parameters": 2619220,
+  "failed_runs": [],
+  "val_metrics": {
+    "map50": 0.18104800578778,
+    "map50_95": 0.14611083470412325,
+    "precision": 0.3964096629265596,
+    "recall": 0.18605060115616126,
+    "inference_ms": 7.77574166671305,
+    "preprocess_ms": 1.04822800001178,
+    "postprocess_ms": 1.7248400000122879
+  },
+  "test_metrics": {
+    "map50": 0.22245865368632373,
+    "map50_95": 0.18910216005102848,
+    "precision": 0.5053879804334188,
+    "recall": 0.20609758579453893,
+    "inference_ms": 5.713080666682799,
+    "preprocess_ms": 1.021517333332061,
+    "postprocess_ms": 1.5878313334057264
+  },
+  "test_class_support_breakdown": {
+    "has_test_support": 46,
+    "no_test_samples_no_predictions": 13,
+    "no_test_samples_with_predictions": 1
+  }
+}

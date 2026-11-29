@@ -1,0 +1,34 @@
+[
+  {
+    "model": "yolo11n",
+    "best_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11n\\weights\\best.pt",
+    "val_map50": 0.181048,
+    "val_map50_95": 0.146111,
+    "test_map50": 0.222459,
+    "test_map50_95": 0.189102,
+    "test_precision": 0.505388,
+    "test_recall": 0.206098,
+    "inference_ms_per_image": 5.713,
+    "model_size_mb": 5.25,
+    "parameters": 2619220,
+    "training_duration_sec": 3697.69,
+    "batch_size_used": 8,
+    "epochs_completed": 67
+  },
+  {
+    "model": "yolo11s",
+    "best_checkpoint": "M:\\instant\\sptints\\sprint2\\Smart-Waste-AI\\models\\detection\\yolo11s\\weights\\best.pt",
+    "val_map50": 0.198071,
+    "val_map50_95": 0.164217,
+    "test_map50": 0.244521,
+    "test_map50_95": 0.204948,
+    "test_precision": 0.65492,
+    "test_recall": 0.190763,
+    "inference_ms_per_image": 7.167,
+    "model_size_mb": 18.31,
+    "parameters": 9451012,
+    "training_duration_sec": 3956.79,
+    "batch_size_used": 8,
+    "epochs_completed": 100
+  }
+]

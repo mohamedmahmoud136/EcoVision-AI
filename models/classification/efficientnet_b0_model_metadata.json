@@ -1,0 +1,39 @@
+{
+  "architecture": "efficientnet_b0",
+  "class_names": [
+    "battery",
+    "biological",
+    "brown-glass",
+    "cardboard",
+    "clothes",
+    "green-glass",
+    "metal",
+    "paper",
+    "plastic",
+    "shoes",
+    "trash",
+    "white-glass"
+  ],
+  "label_map": {
+    "battery": 0,
+    "biological": 1,
+    "brown-glass": 2,
+    "cardboard": 3,
+    "clothes": 4,
+    "green-glass": 5,
+    "metal": 6,
+    "paper": 7,
+    "plastic": 8,
+    "shoes": 9,
+    "trash": 10,
+    "white-glass": 11
+  },
+  "input_size": 224,
+  "weights": "EfficientNet_B0_Weights.DEFAULT",
+  "best_checkpoint_epoch": 11,
+  "best_checkpoint_phase": "finetune",
+  "best_validation_accuracy": 0.9667960327727468,
+  "best_validation_loss": 0.11429900150712373,
+  "training_seconds": 422.3208181,
+  "checkpoint_size_mb": 15.636418342590332
+}
