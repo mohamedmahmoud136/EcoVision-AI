@@ -13,8 +13,8 @@ from src.utils.video_encoding import inspect_video_file
 def render(video_service, cls_models: list[str], analytics, detection_service=None, det_models: list[str] | None = None) -> None:
     render_section_header(
         "Video Analysis",
-        "Sampled-Frame Video Intelligence",
-        "Run YOLO11 object detection or whole-frame classification on uploaded video streams.",
+        "Video intelligence",
+        "Run YOLO11 detection with smooth ByteTrack tracking or sampled whole-frame classification on uploaded videos.",
     )
 
     det_models = det_models or []
@@ -31,12 +31,26 @@ def render(video_service, cls_models: list[str], analytics, detection_service=No
     c1, c2, c3 = st.columns([1.0, 1.0, 1.0])
     if mode.startswith("Object Detection"):
         selected_model = c1.selectbox("Detection model", det_models, index=0, key="vid_det_model")
-        interval = c2.number_input("Sampling interval (s)", min_value=0.1, max_value=60.0, value=1.0, step=0.1, key="vid_interval")
+        detection_mode = c2.selectbox(
+            "Detection processing",
+            ["Smooth Tracking (ByteTrack)", "Fast Analysis (sampled frames)"],
+            key="vid_det_processing",
+            help="Smooth Tracking processes each frame sequentially for persistent IDs. Fast Analysis only detects sampled frames.",
+        )
         conf = c3.slider("Confidence threshold", min_value=0.05, max_value=0.95, value=0.25, step=0.05, key="vid_det_conf")
+        if detection_mode.startswith("Fast"):
+            interval = st.number_input("Sampling interval (s)", min_value=0.1, max_value=60.0, value=1.0, step=0.1, key="vid_interval")
+            analysis_mode = "fast"
+            st.caption("Fast Analysis preserves every frame but annotates only sampled frames; it does not track objects between samples.")
+        else:
+            interval = 1.0
+            analysis_mode = "smooth"
+            st.caption("Smooth Tracking processes every original frame in order. Sampling is disabled so ByteTrack retains temporal continuity.")
     else:
         selected_model = c1.selectbox("Classification model", cls_models, index=0, key="vid_cls_model")
         interval = c2.number_input("Sampling interval (s)", min_value=0.1, max_value=60.0, value=1.0, step=0.1, key="vid_cls_interval")
         conf = None
+        analysis_mode = "fast"
 
     upload = st.file_uploader("Upload a video file", type=VIDEO_EXTENSIONS, key="vid_upload")
     if not upload:
@@ -49,13 +63,16 @@ def render(video_service, cls_models: list[str], analytics, detection_service=No
         )
         return
 
-    if st.button("Analyze Video", type="primary", use_container_width=True, key="vid_run"):
+    if st.button("Analyze Video", type="primary", width="stretch", key="vid_run"):
         try:
-            with st.spinner(f"Processing sampled frames with {selected_model}…"):
+            processing_description = (
+                "Processing every frame with ByteTrack"
+                if mode.startswith("Object Detection") and analysis_mode == "smooth"
+                else "Processing sampled frames"
+            )
+            with st.spinner(f"{processing_description} with {selected_model}…"):
                 if mode.startswith("Object Detection"):
-                    rows, frame, video_path, csv_path, temp_folder = detection_service.detect_video(
-                        upload, model_name=selected_model, interval=interval, conf=conf
-                    )
+                    rows, frame, video_path, csv_path, temp_folder = detection_service.detect_video(upload, model_name=selected_model, interval=interval, conf=conf, analysis_mode=analysis_mode)
                     analytics_mode = "detection_video"
                     cols = ["timestamp_seconds", "model", "detection_count", "predicted_class", "confidence", "status"]
                 else:
@@ -73,7 +90,7 @@ def render(video_service, cls_models: list[str], analytics, detection_service=No
             for row in rows:
                 analytics.record(selected_model, analytics_mode, row)
 
-            st.dataframe(frame[cols], use_container_width=True, hide_index=True)
+            st.dataframe(frame[cols], width="stretch", hide_index=True)
             if video_path.is_file() and video_path.stat().st_size > 0:
                 video_meta = inspect_video_file(video_path)
                 video_bytes = video_path.read_bytes()

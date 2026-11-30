@@ -148,6 +148,41 @@ def test_detection_video_and_missing_checkpoint_handling(tmp_path: Path) -> None
     finally:
         shutil.rmtree(folder2, ignore_errors=True)
 
+    # 3) Smooth mode processes each frame in sequence so ByteTrack can retain
+    # IDs.  This is a real TACO waste image encoded as a moving video stream;
+    # its crop shifts horizontally between frames instead of repeating isolated
+    # sampled images.
+    moving_path = tmp_path / "moving_taco_waste.mp4"
+    source_image = cv2.imread(str(test_images[0]))
+    source_image = cv2.resize(source_image, (400, 260))
+    moving_writer = cv2.VideoWriter(
+        str(moving_path), cv2.VideoWriter_fourcc(*"mp4v"), 5.0, (320, 240)
+    )
+    assert moving_writer.isOpened()
+    for offset in range(10):
+        moving_writer.write(source_image[10:250, offset * 4:offset * 4 + 320])
+    moving_writer.release()
+
+    rows3, _, out_vid3, _, folder3 = service.detect_video(
+        _make_upload("moving_taco_waste.mp4", moving_path.read_bytes()),
+        model_name="YOLO11n",
+        conf=0.10,
+        analysis_mode="smooth",
+    )
+    try:
+        assert len(rows3) == 10
+        track_ids = [track_id for row in rows3 for track_id in row["tracking_ids"]]
+        assert track_ids, "Expected at least one real YOLO11n tracking detection."
+        assert len(set(track_ids)) < len(track_ids), "At least one ByteTrack ID should persist across frames."
+        meta3 = inspect_video_file(out_vid3)
+        assert meta3["frame_count"] == 10
+        assert abs(meta3["fps"] - 5.0) < 0.05
+        summary3 = json.loads((out_vid3.parent / "video_processing_summary.json").read_text(encoding="utf-8"))
+        assert summary3["analysis_mode"] == "smooth"
+        assert summary3["frames_analyzed"] == 10
+    finally:
+        shutil.rmtree(folder3, ignore_errors=True)
+
 
 def test_detection_comparison_loader_and_streamlit_pages() -> None:
     comp = ModelComparisonService()

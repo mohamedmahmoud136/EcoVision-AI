@@ -17,4 +17,7 @@ opencv-python-headless==5.0.0.93
 scikit-learn==1.9.0
 streamlit==1.61.1
 ultralytics==8.4.221
+# ByteTrack's linear-assignment backend. Pin it so Cloud never tries to install
+# tracking dependencies while processing a user upload.
+lap==0.5.14
 imageio-ffmpeg==0.8.2

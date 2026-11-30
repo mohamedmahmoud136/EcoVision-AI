@@ -55,6 +55,7 @@ class DetectionService:
         model_name: str | None = None,
         interval: float = 1.0,
         conf: float = 0.25,
+        analysis_mode: str = "fast",
     ):
         selected = self._resolve_model_name(model_name)
         folder = Path(tempfile.mkdtemp(prefix="smart_waste_det_video_"))
@@ -62,7 +63,7 @@ class DetectionService:
         video.write_bytes(upload.getvalue())
         output = folder / "output"
         try:
-            rows = detect_video(video, self.manager.get(selected), output, interval_seconds=interval, conf=conf)
+            rows = detect_video(video, self.manager.get(selected), output, interval_seconds=interval, conf=conf, analysis_mode=analysis_mode)
         except Exception:
             shutil.rmtree(folder, ignore_errors=True)
             raise

@@ -24,17 +24,49 @@ def _resolve_device(device: str) -> str | int:
     return device
 
 
+def _class_color(class_id: int) -> tuple[int, int, int]:
+    """Return a deterministic RGB colour for a detection class."""
+    value = PALETTE[class_id % len(PALETTE)].lstrip("#")
+    return tuple(int(value[offset : offset + 2], 16) for offset in (0, 2, 4))
+
+
 def draw_detections(image: Image.Image, detections: list[dict[str, Any]]) -> Image.Image:
     """Draw bounding boxes, class labels, and confidence scores on an RGB image."""
     canvas = image.convert("RGB").copy()
     draw = ImageDraw.Draw(canvas)
     stroke = max(2, min(canvas.size) // 300)
-    for idx, det in enumerate(detections):
+    for det in detections:
         x1, y1, x2, y2 = det["bbox"]
-        color = PALETTE[idx % len(PALETTE)]
-        label = f"{det['class_name']} {det['confidence']:.2f}"
+        color = _class_color(int(det["class_id"]))
+        label = f"{det['class_name']}"
+        if det.get("tracking_id") is not None:
+            label += f" #{det['tracking_id']}"
+        label += f" {det['confidence']:.2f}"
         draw.rectangle((x1, y1, x2, y2), outline=color, width=stroke)
-        draw.text((max(0.0, x1 + 2), max(0.0, y1 - 14)), label, fill=color)
+        text_box = draw.textbbox((0, 0), label)
+        text_x, text_y = max(0.0, x1), max(0.0, y1 - (text_box[3] - text_box[1]) - 6)
+        draw.rectangle((text_x, text_y, text_x + (text_box[2] - text_box[0]) + 6, text_y + (text_box[3] - text_box[1]) + 6), fill=color)
+        draw.text((text_x + 3, text_y + 3), label, fill="white")
+    return canvas
+
+
+def draw_tracked_detections(frame_bgr: np.ndarray, detections: list[dict[str, Any]]) -> np.ndarray:
+    """Draw readable, class-coloured detection or tracking boxes on an OpenCV frame."""
+    canvas = frame_bgr.copy()
+    thickness = max(2, min(canvas.shape[:2]) // 300)
+    for det in detections:
+        x1, y1, x2, y2 = (int(round(value)) for value in det["bbox"])
+        rgb = _class_color(int(det["class_id"]))
+        color = (rgb[2], rgb[1], rgb[0])
+        label = str(det["class_name"])
+        if det.get("tracking_id") is not None:
+            label += f" #{det['tracking_id']}"
+        label += f" {det['confidence']:.2f}"
+        cv2.rectangle(canvas, (x1, y1), (x2, y2), color, thickness, cv2.LINE_AA)
+        (width, height), baseline = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 2)
+        top = max(height + baseline + 6, y1)
+        cv2.rectangle(canvas, (x1, top - height - baseline - 6), (x1 + width + 8, top), color, -1)
+        cv2.putText(canvas, label, (x1 + 4, top - baseline - 3), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 2, cv2.LINE_AA)
     return canvas
 
 
@@ -53,6 +85,25 @@ class WasteDetector:
         raw_names = getattr(self._model, "names", {}) or {}
         self.class_names = [raw_names[k] for k in sorted(raw_names)] if isinstance(raw_names, dict) else list(raw_names)
 
+    @staticmethod
+    def _detections_from_result(result: Any) -> list[dict[str, Any]]:
+        if result.boxes is None:
+            return []
+        boxes = result.boxes
+        names = result.names or {}
+        ids = boxes.id.tolist() if getattr(boxes, "id", None) is not None else [None] * len(boxes)
+        detections = []
+        for coords, score, cls_val, track_id in zip(boxes.xyxy.tolist(), boxes.conf.tolist(), boxes.cls.tolist(), ids):
+            class_id = int(cls_val)
+            detections.append({"class_id": class_id, "class_name": str(names.get(class_id, class_id)), "confidence": round(float(score), 4), "bbox": [round(float(value), 2) for value in coords], "tracking_id": int(track_id) if track_id is not None else None})
+        return sorted(detections, key=lambda item: item["confidence"], reverse=True)
+
+    def reset_tracker(self) -> None:
+        """Clear ByteTrack state so tracking IDs never cross uploaded videos."""
+        predictor = getattr(self._model, "predictor", None)
+        for tracker in getattr(predictor, "trackers", []) or []:
+            tracker.reset()
+
     def predict_pil(self, image: Image.Image, conf: float = 0.25, imgsz: int = 640) -> dict[str, Any]:
         """Run object detection on an in-memory PIL image and return structured results."""
         rgb_image = image.convert("RGB")
@@ -66,25 +117,7 @@ class WasteDetector:
         )
         elapsed_ms = (time.perf_counter() - start) * 1000.0
 
-        detections: list[dict[str, Any]] = []
-        if results and results[0].boxes is not None:
-            boxes = results[0].boxes
-            names = results[0].names or {}
-            xyxy_list = boxes.xyxy.tolist()
-            conf_list = boxes.conf.tolist()
-            cls_list = boxes.cls.tolist()
-            for coords, score, cls_val in zip(xyxy_list, conf_list, cls_list):
-                cls_id = int(cls_val)
-                detections.append(
-                    {
-                        "class_id": cls_id,
-                        "class_name": str(names.get(cls_id, cls_id)),
-                        "confidence": round(float(score), 4),
-                        "bbox": [round(float(v), 2) for v in coords],
-                    }
-                )
-
-        detections.sort(key=lambda d: d["confidence"], reverse=True)
+        detections = self._detections_from_result(results[0]) if results else []
         top = detections[0] if detections else None
         annotated = draw_detections(rgb_image, detections)
         return {
@@ -99,6 +132,17 @@ class WasteDetector:
             "detections": detections,
             "annotated_image": annotated,
         }
+
+    def track_frame(self, frame_bgr: np.ndarray, conf: float = 0.25, imgsz: int = 640) -> dict[str, Any]:
+        """Track objects on one sequential BGR frame with persistent ByteTrack state."""
+        start = time.perf_counter()
+        results = self._model.track(source=frame_bgr, persist=True, tracker="bytetrack.yaml", conf=conf, imgsz=imgsz, device=self.device, verbose=False)
+        elapsed_ms = (time.perf_counter() - start) * 1000.0
+        detections = self._detections_from_result(results[0]) if results else []
+        top = detections[0] if detections else None
+        # Results only contain current-frame detections. Tracker-only predictions
+        # are deliberately never rendered as confirmed detections.
+        return {"status": "ok", "model": self.model_name, "detection_count": len(detections), "predicted_class": top["class_name"] if top else None, "confidence": top["confidence"] if top else None, "inference_ms_per_image": round(elapsed_ms, 2), "detections": detections, "annotated_frame": draw_tracked_detections(frame_bgr, detections)}
 
     def predict_image(self, image_path: str | Path, conf: float = 0.25, imgsz: int = 640) -> dict[str, Any]:
         """Run object detection on a single image file and return structured results."""
@@ -120,10 +164,13 @@ def detect_video(
     interval_seconds: float = 1.0,
     conf: float = 0.25,
     imgsz: int = 640,
+    analysis_mode: str = "fast",
 ) -> list[dict[str, Any]]:
-    """Run sampled-frame YOLO11 detection while preserving all original frames at original FPS."""
+    """Export original-FPS video using sampled detection or sequential ByteTrack tracking."""
     if interval_seconds <= 0:
         raise ValueError("interval_seconds must be positive")
+    if analysis_mode not in {"fast", "smooth"}:
+        raise ValueError("analysis_mode must be either 'fast' or 'smooth'")
     source = Path(video_path)
     if not source.is_file():
         raise FileNotFoundError(f"Video file not found: {source}")
@@ -147,6 +194,8 @@ def detect_video(
     final_video = out_dir / "annotated_video.mp4"
     frame_idx = 0
     written_frames = 0
+    if analysis_mode == "smooth":
+        detector.reset_tracker()
     try:
         while True:
             ok, frame_bgr = capture.read()
@@ -164,14 +213,18 @@ def detect_video(
                 if not writer.isOpened():
                     raise OSError(f"Could not initialize video writer for {raw_video}")
 
-            if frame_idx % step == 0:
+            should_analyze = analysis_mode == "smooth" or frame_idx % step == 0
+            if should_analyze:
                 timestamp = round(frame_idx / fps, 3)
-                frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
-                pil_frame = Image.fromarray(frame_rgb)
-                result = detector.predict_pil(pil_frame, conf=conf, imgsz=imgsz)
-
-                annotated_rgb = np.array(result.get("annotated_image") or pil_frame)
-                out_frame_bgr = cv2.cvtColor(annotated_rgb, cv2.COLOR_RGB2BGR)
+                if analysis_mode == "smooth":
+                    result = detector.track_frame(frame_bgr, conf=conf, imgsz=imgsz)
+                    out_frame_bgr = result["annotated_frame"]
+                else:
+                    frame_rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
+                    pil_frame = Image.fromarray(frame_rgb)
+                    result = detector.predict_pil(pil_frame, conf=conf, imgsz=imgsz)
+                    annotated_rgb = np.array(result.get("annotated_image") or pil_frame)
+                    out_frame_bgr = cv2.cvtColor(annotated_rgb, cv2.COLOR_RGB2BGR)
                 inf_ms = result.get("inference_ms_per_image")
                 if inf_ms is not None:
                     inference_times_ms.append(float(inf_ms))
@@ -184,6 +237,8 @@ def detect_video(
                         "predicted_class": result.get("predicted_class"),
                         "confidence": result.get("confidence"),
                         "inference_ms_per_image": inf_ms,
+                        "analysis_mode": analysis_mode,
+                        "tracking_ids": [item["tracking_id"] for item in result.get("detections", []) if item.get("tracking_id") is not None],
                         "status": result["status"],
                     }
                 )
@@ -211,6 +266,7 @@ def detect_video(
         "original_frame_count": frame_idx,
         "output_frame_count": int(output_meta.get("frame_count", 0)),
         "frames_analyzed": len(rows),
+        "analysis_mode": analysis_mode,
         "avg_inference_ms": round(sum(inference_times_ms) / len(inference_times_ms), 2) if inference_times_ms else 0.0,
         "total_processing_seconds": total_processing_seconds,
         "original_duration_seconds": original_duration,
