@@ -34,7 +34,7 @@ def render_top_nav(active_page: str) -> str:
                 label,
                 key=f"nav_{label}",
                 type="primary" if is_active else "secondary",
-                use_container_width=True,
+                width="stretch",
             ):
                 st.session_state["active_page"] = label
                 st.rerun()
