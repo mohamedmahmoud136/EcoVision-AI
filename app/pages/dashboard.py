@@ -133,7 +133,7 @@ def render(manager, analytics, detection_manager=None, comparison=None) -> None:
     q_cols = st.columns(4)
     actions = [
         ("Image Classification", "Classify single waste items across 12 material categories.", "Classification"),
-        ("Object Detection", "Localize & label multiple waste objects across 60 TACO classes.", "Object Detection"),
+        ("Object Detection", "Choose TACO waste detection or COCO general object detection.", "Object Detection"),
         ("Batch Analysis", "Process multi-image uploads with throughput & CSV export.", "Batch Analysis"),
         ("Video Analysis", "Run frame-level classification or YOLO11 detection on video.", "Video Analysis"),
     ]

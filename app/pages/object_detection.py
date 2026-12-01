@@ -6,7 +6,8 @@ import pandas as pd
 import streamlit as st
 from PIL import Image, ImageOps
 
-from app.config import IMAGE_EXTENSIONS
+from app.config import COCO_DETECTION_MODEL_NAME, IMAGE_EXTENSIONS
+from app.core.detection_model_manager import DetectionModelLoadError
 from app.ui.components import render_section_header
 
 
@@ -14,25 +15,72 @@ def render(detection_service, available_models: list[str], analytics) -> None:
     render_section_header(
         "Object Detection Workspace",
         "Multi-Object Waste Detection (YOLO11)",
-        "Detect, localize, and count litter across 60 TACO categories.",
+        "Detect objects with the custom-trained TACO model or the COCO-pretrained model.",
     )
 
-    if not available_models:
-        st.error("No detection checkpoints are currently available.")
-        return
+    taco_models = [name for name in available_models if name != COCO_DETECTION_MODEL_NAME]
+    mode = st.radio(
+        "Detection mode",
+        ("Waste Detection (TACO)", "General Object Detection (COCO)"),
+        horizontal=True,
+        key="det_mode",
+    )
 
     c_model, c_conf, c_up = st.columns([1.0, 1.0, 1.8])
-    selected_model = c_model.selectbox("Detection model", available_models, index=0, key="det_model")
+    if mode == "Waste Detection (TACO)":
+        if not taco_models:
+            st.error("No TACO-trained detection checkpoints are currently available.")
+            return
+        default_model = "YOLO11s" if "YOLO11s" in taco_models else taco_models[0]
+        selected_model = c_model.selectbox(
+            "TACO detection model",
+            taco_models,
+            index=taco_models.index(default_model),
+            key="det_model",
+        )
+        dataset_name = "TACO"
+        model_description = "Custom-trained waste detector. Existing TACO class IDs and names are preserved."
+    else:
+        selected_model = COCO_DETECTION_MODEL_NAME
+        dataset_name = "COCO"
+        model_description = "General-purpose YOLO11s pretrained on the 80 COCO object categories."
+        c_model.markdown("**Model**  \nYOLO11s (COCO pretrained)")
+
     conf_threshold = c_conf.slider("Confidence threshold", min_value=0.05, max_value=0.95, value=0.25, step=0.05, key="det_conf")
     upload = c_up.file_uploader("Upload an image for detection", type=IMAGE_EXTENSIONS, key="det_image_upload")
+
+    try:
+        with st.spinner(
+            "Loading COCO weights (first use downloads automatically)…"
+            if selected_model == COCO_DETECTION_MODEL_NAME
+            else "Loading TACO detector…"
+        ):
+            selected_detector = detection_service.manager.get(selected_model)
+    except DetectionModelLoadError as exc:
+        st.error(str(exc))
+        return
+    except (FileNotFoundError, KeyError) as exc:
+        st.error(f"Could not load the selected detection model: {exc}")
+        return
+
+    st.markdown(
+        f"**Model:** {selected_model} · **Dataset:** {dataset_name} · "
+        f"**Classes:** {len(selected_detector.class_names)}"
+    )
+    st.caption(model_description)
+    with st.expander(
+        f"{dataset_name} class names ({len(selected_detector.class_names)})",
+        expanded=mode == "General Object Detection (COCO)",
+    ):
+        st.write(", ".join(selected_detector.class_names))
 
     run_clicked = st.button("Detect Waste Objects", type="primary", use_container_width=True, disabled=upload is None, key="det_image_run")
 
     if not upload:
         st.markdown(
             '<div class="sw-card" style="text-align:center; padding:56px 24px;">'
-            '<strong>Upload an image to run YOLO11 object detection</strong>'
-            '<p class="sw-muted" style="margin-top:6px;">Bounding boxes, class labels, confidence scores, and per-class object counts will appear here.</p>'
+            '<strong>Upload an image to run object detection</strong>'
+            '<p class="sw-muted" style="margin-top:6px;">Bounding boxes, model-specific class labels, confidence scores, and per-class counts will appear here.</p>'
             '</div>',
             unsafe_allow_html=True,
         )

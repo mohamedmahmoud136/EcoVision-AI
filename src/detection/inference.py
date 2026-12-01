@@ -71,17 +71,24 @@ def draw_tracked_detections(frame_bgr: np.ndarray, detections: list[dict[str, An
 
 
 class WasteDetector:
-    """Lazy-friendly wrapper around a trained Ultralytics YOLO11 checkpoint."""
+    """Wrapper around a local detector checkpoint or downloadable YOLO model."""
 
-    def __init__(self, checkpoint_path: str | Path, device: str = "auto", model_name: str | None = None) -> None:
+    def __init__(
+        self,
+        checkpoint_path: str | Path,
+        device: str = "auto",
+        model_name: str | None = None,
+        allow_download: bool = False,
+    ) -> None:
+        self.model_source = str(checkpoint_path)
         self.checkpoint_path = Path(checkpoint_path)
-        if not self.checkpoint_path.is_file():
+        if not allow_download and not self.checkpoint_path.is_file():
             raise FileNotFoundError(f"Detection checkpoint not found: {self.checkpoint_path}")
         self.device = _resolve_device(device)
         self.model_name = model_name or self.checkpoint_path.parent.parent.name
         from ultralytics import YOLO
 
-        self._model = YOLO(str(self.checkpoint_path))
+        self._model = YOLO(self.model_source)
         raw_names = getattr(self._model, "names", {}) or {}
         self.class_names = [raw_names[k] for k in sorted(raw_names)] if isinstance(raw_names, dict) else list(raw_names)
 

@@ -53,12 +53,16 @@ def test_detection_inference_both_yolo_models_switching_and_upload(tmp_path: Pat
     service = DetectionService(manager)
 
     # Default model (YOLO11s)
+    taco_class_names = manager.get("YOLO11s").class_names
+    assert len(taco_class_names) == 60
+    assert taco_class_names[:2] == ["Aluminium foil", "Battery"]
     res_s = service.detect_image(sample_path, conf=0.10)
     assert res_s["status"] == "ok"
     assert res_s["model"] == "yolo11s"
     assert res_s["annotated_image"] is not None
 
     # Switch to YOLO11n
+    assert manager.get("YOLO11n").class_names == taco_class_names
     res_n = service.detect_image(sample_path, model_name="YOLO11n", conf=0.10)
     assert res_n["status"] == "ok"
     assert res_n["model"] == "yolo11n"

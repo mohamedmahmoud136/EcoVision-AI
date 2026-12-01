@@ -7,9 +7,9 @@
 [![Ultralytics YOLO11](https://img.shields.io/badge/Ultralytics-YOLO11-00FFFF?logo=yolo&logoColor=black)](https://docs.ultralytics.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.61.1-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-5.0-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
-[![Tests](https://img.shields.io/badge/pytest-33%20passed-2EA44F)](tests/)
+[![Tests](https://img.shields.io/badge/pytest-44%20passed-2EA44F)](tests/)
 
-Smart Waste AI is an end-to-end computer vision platform for automated waste sorting and litter detection. It unifies 12-class whole-image waste classification (ResNet50 and EfficientNetB0) with 60-category multi-object litter detection (YOLO11n and YOLO11s) inside a dark-themed Streamlit web application supporting single images, batch image exports, and smooth H.264 video analysis.
+Smart Waste AI is an end-to-end computer vision platform for automated waste sorting and object detection. It unifies 12-class whole-image waste classification (ResNet50 and EfficientNetB0) with custom 60-category TACO litter detection (YOLO11n and YOLO11s) and general 80-category COCO detection (YOLO11s pretrained) inside a dark-themed Streamlit web application supporting single images, batch image exports, and smooth H.264 video analysis.
 
 ---
 
@@ -36,7 +36,7 @@ Smart Waste AI is an end-to-end computer vision platform for automated waste sor
 Manual waste sorting is slow, inconsistent, and difficult to scale across diverse recycling streams and outdoor litter environments. Smart Waste AI addresses two distinct visual recognition problems in waste management:
 
 - **Whole-Image Waste Classification:** Given a single isolated waste item, classify it into one of **12 material/item categories** using fine-tuned convolutional backbones (**ResNet50** and **EfficientNetB0**).
-- **Multi-Object Litter Detection:** Given a complex scene containing one or more overlapping items on varied backgrounds, localize every detectable waste object with bounding boxes, class labels, and confidence scores across **60 TACO categories** using **YOLO11s** (default) or **YOLO11n**.
+- **Multi-Object Detection:** Choose custom-trained **Waste Detection (TACO)** with YOLO11s/YOLO11n across 60 litter categories, or **General Object Detection (COCO)** with official YOLO11s weights across 80 general-object categories. Dataset class IDs and names remain separate.
 
 Both pipelines share a unified Streamlit interface with cached model loading (`@st.cache_resource`), EXIF orientation normalization, H.264 browser-compatible video export, and SQLite-backed runtime telemetry.
 
@@ -51,8 +51,8 @@ The Streamlit application (`app/main.py`) provides six horizontal navigation wor
 | **Overview** | `app/pages/dashboard.py` | Production model readiness summary (ResNet50, EfficientNetB0, YOLO11s, YOLO11n), CUDA/CPU status, held-out test metric preview, and quick-action navigation. |
 | **Classification** | `app/pages/image_classification.py` | Single-image upload (`JPG`, `JPEG`, `PNG`, `BMP`, `WEBP`, `TIF`, `TIFF`), top-1 prediction, top-3 probability breakdown, and optional side-by-side ResNet50 vs. EfficientNetB0 comparison. |
 | **Batch Analysis** | `app/pages/batch_classification.py` | Multi-image classification with per-image predictions, confidence scores, and downloadable CSV summary report. |
-| **Object Detection** | `app/pages/object_detection.py` | Multi-object localization using **YOLO11s** (default) or **YOLO11n**, interactive confidence threshold slider, annotated bounding-box image, per-class object count chart, and detections table. |
-| **Video Analysis** | `app/pages/video_classification.py` | Unified video pipeline supporting **Object Detection (YOLO11)** and **Frame Classification (ResNet50 / EfficientNetB0)** on `MP4`, `AVI`, `MOV`, and `MKV` uploads. Preserves original video FPS, frame count, and duration while running inference at a configurable sampling interval, muxes audio when available, and exports browser-playable H.264 MP4 + CSV reports. |
+| **Object Detection** | `app/pages/object_detection.py` | Select **Waste Detection (TACO)** or **General Object Detection (COCO)**, with model-specific class names, confidence threshold, annotated bounding-box image, per-class object counts, and detections table. |
+| **Video Analysis** | `app/pages/video_classification.py` | Unified video pipeline supporting TACO/COCO **Object Detection** with sampled-frame or ByteTrack modes and **Frame Classification (ResNet50 / EfficientNetB0)** on `MP4`, `AVI`, `MOV`, and `MKV` uploads. Preserves original video FPS, frame count, and duration, muxes audio when available, and exports browser-playable H.264 MP4 + CSV reports. |
 | **Model Intelligence** | `app/pages/model_comparison.py` | Held-out test benchmarks for Classification and Detection, per-class metrics tables (12-class and 60-class), confusion matrices, PR/F1/training curves, and runtime inference analytics stored in SQLite. |
 
 ---
@@ -67,11 +67,13 @@ Smart Waste AI separates classification and detection into distinct label spaces
 | **Classification** | **EfficientNetB0** | Lightweight 12-class classifier for fast CPU/GPU inference | Garbage Classification (12 classes) | `models/classification/efficientnet_b0_best.pt` |
 | **Object Detection** | **YOLO11s** | Primary 60-class detector (default detection model, 9.45M params) | TACO Cleaned & YOLO11-prepared (60 categories; 1,500 images: 1,050 train / 300 val / 150 test) | `models/detection/yolo11s/weights/best.pt` |
 | **Object Detection** | **YOLO11n** | Lightweight 60-class nano detector (2.62M params) | TACO Cleaned & YOLO11-prepared (60 categories) | `models/detection/yolo11n/weights/best.pt` |
+| **Object Detection** | **YOLO11s COCO** | General-purpose 80-class pretrained detector | COCO (80 categories; class names supplied by the official pretrained weights) | `yolo11s.pt` (downloaded by Ultralytics on first COCO selection; ignored by Git) |
 
 ### Label Spaces
 
 - **Garbage Classification (12 classes):** `battery`, `biological`, `brown-glass`, `cardboard`, `clothes`, `green-glass`, `metal`, `paper`, `plastic`, `shoes`, `trash`, `white-glass`.
 - **TACO Detection (60 categories):** Fine-grained litter taxonomy including `Aluminium foil`, `Bottle cap`, `Broken glass`, `Cigarette`, `Clear plastic bottle`, `Drink can`, `Food waste`, `Glass bottle`, `Paper bag`, `Plastic bag & wrapper`, `Styrofoam piece`, `Unlabeled litter`, and 48 additional categories defined in `models/detection/yolo11s/args.yaml` / `results/detection/training/`.
+- **COCO Detection (80 categories):** General objects such as `person`, `bicycle`, `car`, and `traffic light`. The selected model supplies its own names and IDs; COCO IDs are never mapped to TACO IDs.
 
 ---
 
@@ -184,6 +186,8 @@ models/
             └── best.pt               #  5.25 MB
 ```
 
+The COCO-pretrained `yolo11s.pt` file is not required in the repository. When **General Object Detection (COCO)** is selected, Ultralytics loads `YOLO("yolo11s.pt")` and downloads the official weights automatically if they are not already available locally. No COCO download occurs during application startup or while using the TACO mode. The weight filename is excluded by `.gitignore`.
+
 - **Included in Repository:** All four trained `best.pt` checkpoints listed above are under GitHub's 100 MB file size limit and are tracked in the repository so the application works immediately after cloning.
 - **Missing Checkpoint Handling:** `ModelManager` (`app/core/model_manager.py`) and `DetectionModelManager` (`app/core/detection_model_manager.py`) discover checkpoints lazily. If a checkpoint is missing, the Overview status pill reports `Missing`, the missing model is omitted from selectable model dropdowns, and `FileNotFoundError` is raised cleanly on direct load attempts without crashing unrelated pages.
 
@@ -265,11 +269,11 @@ Run the full automated test suite with:
 python -m pytest -v
 ```
 
-### Verified Test Coverage (`33 passed`)
+### Verified Test Coverage
 - **Classification & Preprocessing (`test_dataset_audit.py`, `test_classification_eda.py`, `test_preprocessing.py`, `test_inference.py`):** Dataset audit checks, duplicate detection, deterministic validation/test transforms, top-3 batch inference, invalid/unsupported file handling.
 - **Detection Data Pipeline & Training (`test_detection_dataset_audit.py`, `test_detection_dataset_cleaning.py`, `test_coco_to_yolo.py`, `test_yolo_training.py`):** COCO audit, EXIF orientation repair, bounding-box clipping, source immutability, non-consecutive category ID mapping, YOLO11 config validation, and per-class evaluation helpers.
 - **Video Pipelines (`test_video_inference.py`, `test_detection_integration.py`):** Sampled-frame classification and YOLO11 detection, full original-FPS / frame-count preservation, H.264 MP4 encoding (`ftyp` header & non-zero duration), and `video_processing_summary.json` generation.
-- **App Services & Streamlit UI (`test_app_services.py`, `test_detection_integration.py`):** Lazy model loading/caching, missing checkpoint handling, model switching, comparison service loading, and `AppTest` verification of the redesigned Streamlit UI.
+- **App Services & Streamlit UI (`test_app_services.py`, `test_detection_integration.py`, `test_coco_detection.py`):** Lazy model loading/caching, automatic COCO weight loading and failure handling, TACO/COCO class isolation, image/video inference, CPU-mode Streamlit startup, model switching, and `AppTest` verification.
 
 ---
 

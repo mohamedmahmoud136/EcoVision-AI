@@ -15,6 +15,9 @@ MODEL_CHECKPOINTS = {
 }
 MODEL_KEYS = {"ResNet50": "resnet50", "EfficientNetB0": "efficientnet_b0"}
 DEFAULT_DETECTION_MODEL = "YOLO11s"
+COCO_DETECTION_MODEL_NAME = "YOLO11s (COCO)"
+COCO_DETECTION_MODEL_SOURCE = "yolo11s.pt"
+COCO_DETECTION_MODEL_KEY = "yolo11s-coco"
 DETECTION_MODEL_CHECKPOINTS = {
     "YOLO11s": DETECTION_MODEL_DIR / "yolo11s" / "weights" / "best.pt",
     "YOLO11n": DETECTION_MODEL_DIR / "yolo11n" / "weights" / "best.pt",

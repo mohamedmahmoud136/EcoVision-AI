@@ -72,7 +72,7 @@ manager, det_manager, classification, detection, batch, video, analytics, compar
 page = ui_components.render_top_nav("Overview")
 
 available = manager.available_models()
-det_available = det_manager.available_models()
+det_available = det_manager.selectable_models()
 
 if page == "Overview":
     dashboard.render(manager, analytics, det_manager, comparison)
