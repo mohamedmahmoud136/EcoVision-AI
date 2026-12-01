@@ -219,7 +219,7 @@ def test_streamlit_modes_use_selected_model_and_run_in_cpu_mode(monkeypatch) -> 
     next(button for button in app.button if button.label == "Object Detection").click().run()
     assert not app.exception
     mode = next(widget for widget in app.radio if widget.label == "Detection mode")
-    assert mode.options == ["Waste Detection (TACO)", "General Object Detection (COCO)"]
+    assert mode.options == ["Waste Detection - TACO", "General Object Detection - COCO"]
     assert loaded_sources == [str(DETECTION_MODEL_CHECKPOINTS["YOLO11s"].resolve())]
 
     mode.set_value("General Object Detection (COCO)").run()
@@ -233,6 +233,10 @@ def test_streamlit_modes_use_selected_model_and_run_in_cpu_mode(monkeypatch) -> 
     assert not app.exception
     video_model = next(widget for widget in app.selectbox if widget.label == "Detection model")
     assert COCO_DETECTION_MODEL_NAME in video_model.options
+
+    for label in ("Image Classification", "Batch Classification", "Model Intelligence", "Overview"):
+        next(button for button in app.button if button.label == label).click().run()
+        assert not app.exception, f"The {label} workspace failed to render."
 
 
 class _Upload:

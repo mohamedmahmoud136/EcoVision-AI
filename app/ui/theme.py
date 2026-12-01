@@ -1,4 +1,4 @@
-"""Accessible dark environmental-tech theme for Smart Waste AI."""
+"""Accessible dark environmental-tech theme for EcoVision AI."""
 
 from __future__ import annotations
 

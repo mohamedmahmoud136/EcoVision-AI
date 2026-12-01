@@ -12,14 +12,28 @@ from app.ui.components import render_section_header
 def render(comparison, analytics=None) -> None:
     render_section_header(
         "Model Intelligence",
-        "Evaluation Benchmarks & Runtime Telemetry",
-        "Actual held-out test metrics, per-class performance, and application request analytics.",
+        "Model Intelligence & Performance Analytics",
+        "Compare verified classification and TACO detection results, review model families, and explore runtime analytics.",
     )
+
+    family_cols = st.columns(3)
+    with family_cols[0].container(border=True):
+        st.markdown("**Classification Models**")
+        st.write("ResNet50 · EfficientNetB0")
+        st.caption("Garbage Classification dataset · 12 categories")
+    with family_cols[1].container(border=True):
+        st.markdown("**Waste Detection Models**")
+        st.write("YOLO11n · TACO  \nYOLO11s · TACO")
+        st.caption("Custom-trained on TACO · 60 categories")
+    with family_cols[2].container(border=True):
+        st.markdown("**General Detection Model**")
+        st.write("YOLO11s · COCO (Pretrained)")
+        st.caption("Official pretrained weights · 80 categories · not project-trained")
 
     tab_cls, tab_det, tab_rt = st.tabs([
         "Classification (Held-Out Test)",
-        "Object Detection (Held-Out Test)",
-        "Runtime Telemetry",
+        "Waste Detection · TACO (Held-Out Test)",
+        "Runtime Analytics",
     ])
 
     with tab_cls:
@@ -28,7 +42,7 @@ def render(comparison, analytics=None) -> None:
         if metrics.empty:
             st.warning("Saved classification comparison metrics are unavailable.")
         else:
-            st.caption("Evaluated on the fixed held-out test split (2,351 images across 12 waste categories).")
+            st.caption("Classification metrics use the fixed held-out Garbage Classification split (2,351 images across 12 waste categories).")
             cls_rows = []
             for model_key, label in (("resnet50", "ResNet50"), ("efficientnet_b0", "EfficientNetB0")):
                 json_path = MODEL_DIR / f"{model_key}_test_metrics.json"
@@ -83,7 +97,7 @@ def render(comparison, analytics=None) -> None:
             st.warning("Saved detection comparison metrics are unavailable.")
         else:
             selected = det_summary.get("selected_model", "yolo11s")
-            st.caption(f"Evaluated on the held-out TACO test split (150 images, 494 boxes, 60 classes). Selected default: {selected.upper()}.")
+            st.caption(f"Custom-trained waste detection metrics use the held-out TACO split (150 images, 494 boxes, 60 categories). Selected default: {selected.upper()}. COCO-pretrained metrics are not mixed into this evaluation.")
             st.dataframe(det_metrics.style.format(precision=4), use_container_width=True, hide_index=True)
 
             d_c1, d_c2 = st.columns(2)
@@ -117,7 +131,7 @@ def render(comparison, analytics=None) -> None:
 
     with tab_rt:
         if analytics is None:
-            st.info("Runtime analytics service is unavailable.")
+            st.info("Runtime analytics are unavailable.")
             return
         data = analytics.records()
         if data.empty:

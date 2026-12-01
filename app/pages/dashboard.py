@@ -41,16 +41,18 @@ def render(manager, analytics, detection_manager=None, comparison=None) -> None:
     with hero_left:
         st.markdown(
             '<div class="sw-hero">'
-            '<div class="sw-eyebrow">ENVIRONMENTAL COMPUTER VISION PLATFORM</div>'
-            '<div class="sw-hero-title">Transforming Waste Management Through Intelligence.</div>'
+            '<div class="sw-eyebrow">ECOVISION AI · INTELLIGENT COMPUTER VISION &amp; OBJECT DETECTION PLATFORM</div>'
+            '<div class="sw-hero-title">Intelligent Vision. Smarter Insights.</div>'
             '<p class="sw-muted" style="font-size:1.02rem; max-width:600px;">'
-            'An intelligent computer vision platform for waste classification and object detection, powered by deep learning.'
+            'Explore an AI-powered computer vision platform designed for waste classification, object detection, and intelligent video analysis.'
             '</p></div>',
             unsafe_allow_html=True,
         )
+        st.caption("See Beyond Objects. Understand the World.")
+        st.caption("AI-Powered Vision for Smarter Environmental Understanding.")
         cta1, cta2, _ = st.columns([1.0, 1.0, 1.4])
         with cta1:
-            if st.button("Analyze Waste", type="primary", use_container_width=True, key="hero_cta_analyze"):
+            if st.button("Explore Detection", type="primary", use_container_width=True, key="hero_cta_analyze"):
                 _navigate("Object Detection")
         with cta2:
             if st.button("Explore Models", use_container_width=True, key="hero_cta_models"):
@@ -63,21 +65,22 @@ def render(manager, analytics, detection_manager=None, comparison=None) -> None:
     # B. Model Intelligence Summary
     render_section_header(
         "Model Intelligence",
-        "Production Model Registry",
-        "Live readiness of classification and object detection backbones.",
+        "Active Model Registry",
+        "Live readiness across classification, TACO waste detection, and COCO general object detection.",
     )
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Classification Models", f"{cls_ready} / {len(cls_info)}")
-    m2.metric("Detection Models", f"{det_ready} / {len(det_info)}")
-    m3.metric("Active Detection Model", active_det or "Unavailable")
+    m2.metric("TACO Models Ready", f"{det_ready} / {len(det_info)}")
+    m3.metric("Default TACO Model", active_det or "Unavailable")
     m4.metric("System Status", "GPU · CUDA Ready" if torch.cuda.is_available() else "CPU Mode")
 
-    reg_cols = st.columns(4)
+    reg_cols = st.columns(5)
     friendly_registry = [
-        ("ResNet50", "12-Class Waste Classifier", "Ready" if cls_info.get("ResNet50", {}).get("available") else "Missing"),
-        ("EfficientNetB0", "Lightweight Classifier", "Ready" if cls_info.get("EfficientNetB0", {}).get("available") else "Missing"),
-        ("YOLO11s", "60-Class Detector · Default", "Active" if det_info.get("YOLO11s", {}).get("available") else "Missing"),
-        ("YOLO11n", "60-Class Nano Detector", "Ready" if det_info.get("YOLO11n", {}).get("available") else "Missing"),
+        ("ResNet50", "Garbage Classification · 12 classes", "Ready" if cls_info.get("ResNet50", {}).get("available") else "Missing"),
+        ("EfficientNetB0", "Garbage Classification · 12 classes", "Ready" if cls_info.get("EfficientNetB0", {}).get("available") else "Missing"),
+        ("YOLO11s", "TACO · 60 classes · Default", "Active" if det_info.get("YOLO11s", {}).get("available") else "Missing"),
+        ("YOLO11n", "TACO · 60 classes · Lightweight", "Ready" if det_info.get("YOLO11n", {}).get("available") else "Missing"),
+        ("YOLO11s COCO", "COCO · 80 classes · Pretrained", "On demand"),
     ]
     for col, (name, role, state) in zip(reg_cols, friendly_registry):
         with col:
@@ -91,9 +94,9 @@ def render(manager, analytics, detection_manager=None, comparison=None) -> None:
 
     # C. Performance Preview
     render_section_header(
-        "Performance Preview",
-        "Held-Out Test Benchmarks",
-        "Verified evaluation metrics from held-out test splits.",
+        "Model Intelligence & Performance Analytics",
+        "Verified Held-Out Test Benchmarks",
+        "Classification metrics and custom TACO detection metrics are shown separately; the COCO detector uses official pretrained weights.",
     )
     p1, p2, p3, p4 = st.columns(4)
     cls_df = comparison.metrics() if comparison is not None else None
@@ -125,25 +128,24 @@ def render(manager, analytics, detection_manager=None, comparison=None) -> None:
     st.markdown("<div style='height:12px'></div>", unsafe_allow_html=True)
 
     # D. Quick Actions
-    render_section_header(
-        "Workspaces",
-        "Quick Actions",
-        "Launch an analysis workflow directly.",
-    )
-    q_cols = st.columns(4)
+    render_section_header("Platform Workspaces", "Explore EcoVision AI", "Choose the vision workflow that fits your task.")
     actions = [
-        ("Image Classification", "Classify single waste items across 12 material categories.", "Classification"),
-        ("Object Detection", "Choose TACO waste detection or COCO general object detection.", "Object Detection"),
-        ("Batch Analysis", "Process multi-image uploads with throughput & CSV export.", "Batch Analysis"),
-        ("Video Analysis", "Run frame-level classification or YOLO11 detection on video.", "Video Analysis"),
+        ("Waste Classification", "Identify and classify waste materials using advanced deep learning models.", "Classification"),
+        ("Waste Detection", "Detect and localize waste objects using custom-trained YOLO models based on the TACO dataset.", "Object Detection"),
+        ("General Object Detection", "Recognize everyday objects using a pretrained YOLO model trained on the COCO dataset.", "Object Detection"),
+        ("Batch Classification", "Process multiple images and generate classification results efficiently.", "Batch Analysis"),
+        ("Video Analysis", "Analyze video content and detect objects across video frames.", "Video Analysis"),
+        ("Model Intelligence", "Explore model performance, evaluation metrics, and comparative analytics.", "Model Intelligence"),
     ]
-    for col, (title, desc, target) in zip(q_cols, actions):
-        with col:
-            st.markdown(
-                f'<div class="sw-card" style="min-height:130px;">'
-                f'<strong style="font-size:1rem;">{title}</strong>'
-                f'<p class="sw-muted" style="font-size:0.84rem; margin-top:8px;">{desc}</p></div>',
-                unsafe_allow_html=True,
-            )
-            if st.button(f"Open {title}", key=f"qa_{target}", use_container_width=True):
-                _navigate(target)
+    for row_start in range(0, len(actions), 3):
+        q_cols = st.columns(3)
+        for col, (title, desc, target) in zip(q_cols, actions[row_start : row_start + 3]):
+            with col:
+                st.markdown(
+                    f'<div class="sw-card" style="min-height:145px;">'
+                    f'<strong style="font-size:1rem;">{title}</strong>'
+                    f'<p class="sw-muted" style="font-size:0.84rem; margin-top:8px;">{desc}</p></div>',
+                    unsafe_allow_html=True,
+                )
+                if st.button(f"Open {title}", key=f"qa_{row_start}_{title}", use_container_width=True):
+                    _navigate(target)

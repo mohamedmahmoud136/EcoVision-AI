@@ -1,1 +1,1 @@
-"""Streamlit application for Smart Waste AI."""
+"""Streamlit application for EcoVision AI."""

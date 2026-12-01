@@ -203,8 +203,8 @@ def test_detection_comparison_loader_and_streamlit_pages() -> None:
     assert "best.pt" not in overview_markdown, "Overview must not expose internal checkpoint filenames"
 
     for page_name in (
-        "Classification",
-        "Batch Analysis",
+        "Image Classification",
+        "Batch Classification",
         "Object Detection",
         "Video Analysis",
         "Model Intelligence",

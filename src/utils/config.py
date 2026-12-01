@@ -1,4 +1,4 @@
-"""Central configuration and path definitions for Smart-Waste-AI."""
+"""Central configuration and path definitions for EcoVision AI."""
 
 from pathlib import Path
 

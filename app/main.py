@@ -69,7 +69,7 @@ def _service_code_signature() -> str:
 
 
 st.set_page_config(
-    page_title="Smart Waste AI",
+    page_title="EcoVision AI",
     page_icon="♻️",
     layout="wide",
     initial_sidebar_state="collapsed",

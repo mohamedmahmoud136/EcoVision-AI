@@ -1,1 +1,1 @@
-"""Reusable UI theme and components for Smart Waste AI."""
+"""Reusable UI theme and components for EcoVision AI."""

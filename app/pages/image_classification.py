@@ -13,18 +13,19 @@ from app.ui.components import render_section_header
 
 def render(service, analytics, models: list[str]) -> None:
     render_section_header(
-        "Classification Workspace",
-        "Single-Image Waste Classification",
-        "Classify waste materials across 12 categories using ResNet50 or EfficientNetB0.",
+        "Image Classification",
+        "Waste Image Classification",
+        "Upload an image to identify its waste category using deep learning classification models.",
     )
+    st.caption("ResNet50 and EfficientNetB0 · Garbage Classification dataset · 12 waste categories")
 
     left, right = st.columns([1.0, 1.35], gap="large")
     with left:
         default_idx = models.index("ResNet50") if "ResNet50" in models else 0
         model = st.selectbox("Model", models, index=default_idx, key="cls_model")
         compare = st.checkbox("Compare ResNet50 vs EfficientNetB0", key="cls_compare")
-        upload = st.file_uploader("Drop a waste image here", type=IMAGE_EXTENSIONS, key="cls_upload")
-        run_clicked = st.button("Analyze Image", type="primary", use_container_width=True, disabled=upload is None)
+        upload = st.file_uploader("Upload a waste image", type=IMAGE_EXTENSIONS, key="cls_upload")
+        run_clicked = st.button("Classify Image", type="primary", use_container_width=True, disabled=upload is None)
 
     with right:
         if not upload:

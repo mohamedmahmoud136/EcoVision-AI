@@ -7,8 +7,8 @@ from app.config import DETECTION_RESULTS_DIR, MODEL_DIR
 
 
 def render(analytics):
-    st.title("Analytics")
-    st.subheader("Classification model evaluation analytics")
+    st.title("Model Intelligence & Performance Analytics")
+    st.subheader("Classification model evaluation")
     rows = []
     for model in ("resnet50", "efficientnet_b0"):
         path = MODEL_DIR / f"{model}_test_metrics.json"
@@ -26,13 +26,14 @@ def render(analytics):
     if rows:
         st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
-    st.subheader("Detection model evaluation analytics")
+    st.subheader("Waste detection evaluation · TACO")
     det_comp = DETECTION_RESULTS_DIR / "model_comparison.csv"
     if det_comp.exists():
         st.dataframe(pd.read_csv(det_comp), width="stretch", hide_index=True)
     else:
         st.info("Detection evaluation summary not found.")
 
+    st.caption("YOLO11s (COCO) uses official pretrained weights and is separate from the custom-trained TACO evaluation.")
     st.subheader("Application runtime analytics")
     data = analytics.records()
     if data.empty:

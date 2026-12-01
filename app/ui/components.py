@@ -13,17 +13,22 @@ NAV_ITEMS: tuple[str, ...] = (
     "Model Intelligence",
 )
 
+NAV_LABELS = {
+    "Classification": "Image Classification",
+    "Batch Analysis": "Batch Classification",
+}
+
 
 def render_top_nav(active_page: str) -> str:
     """Render persistent horizontal navigation bar with active-page indicator."""
     if "active_page" not in st.session_state:
         st.session_state["active_page"] = active_page
 
-    cols = st.columns([2.2, 1.0, 1.15, 1.25, 1.35, 1.25, 1.5])
+    cols = st.columns([1.7, 0.8, 1.45, 1.45, 1.25, 1.2, 1.5])
     with cols[0]:
         st.markdown(
             '<div class="sw-nav-brand"><span class="sw-nav-dot"></span>'
-            '<span class="sw-nav-title">Smart Waste AI</span></div>',
+            '<span class="sw-nav-title">EcoVision AI</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -31,7 +36,7 @@ def render_top_nav(active_page: str) -> str:
         is_active = st.session_state["active_page"] == label
         with cols[idx]:
             if st.button(
-                label,
+                NAV_LABELS.get(label, label),
                 key=f"nav_{label}",
                 type="primary" if is_active else "secondary",
                 width="stretch",

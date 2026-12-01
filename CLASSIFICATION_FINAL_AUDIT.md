@@ -1,4 +1,4 @@
-# Smart Waste AI — Final Classification Audit
+# EcoVision AI — Final Classification Audit
 
 **Audit date:** 2026-11-29  
 **Scope:** Classification only. No TACO download, YOLO, object detection, detector integration, or Streamlit app work was performed.

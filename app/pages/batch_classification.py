@@ -9,10 +9,11 @@ from app.ui.components import render_section_header
 
 def render(batch_service, analytics, models: list[str]) -> None:
     render_section_header(
-        "Batch Analysis",
-        "High-Throughput Batch Classification",
-        "Process multiple waste images in bounded chunks with summary telemetry and CSV export.",
+        "Batch Classification",
+        "Classify Waste Images in a Batch",
+        "Upload multiple images to classify waste categories in a single workflow.",
     )
+    st.caption("ResNet50 and EfficientNetB0 · Garbage Classification dataset · 12 waste categories")
 
     c_mod, c_up = st.columns([1.0, 2.0])
     default_idx = models.index("ResNet50") if "ResNet50" in models else 0

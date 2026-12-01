@@ -1,4 +1,4 @@
-# Smart Waste AI — Streamlit Community Cloud (Linux/CPU) dependencies.
+# EcoVision AI — Streamlit Community Cloud (Linux/CPU) dependencies.
 # Local CUDA development uses requirements-local-cuda.txt instead.
 --extra-index-url https://download.pytorch.org/whl/cpu
 

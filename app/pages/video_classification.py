@@ -5,7 +5,7 @@ import shutil
 
 import streamlit as st
 
-from app.config import VIDEO_EXTENSIONS
+from app.config import COCO_DETECTION_MODEL_NAME, VIDEO_EXTENSIONS
 from app.ui.components import render_section_header
 from src.utils.video_encoding import inspect_video_file
 
@@ -13,8 +13,8 @@ from src.utils.video_encoding import inspect_video_file
 def render(video_service, cls_models: list[str], analytics, detection_service=None, det_models: list[str] | None = None) -> None:
     render_section_header(
         "Video Analysis",
-        "Video intelligence",
-        "Run YOLO11 detection with smooth ByteTrack tracking or sampled whole-frame classification on uploaded videos.",
+        "Analyze Video with AI",
+        "Analyze video content using AI-powered object detection. Identify objects across frames and visualize detection results.",
     )
 
     det_models = det_models or []
@@ -52,12 +52,22 @@ def render(video_service, cls_models: list[str], analytics, detection_service=No
         conf = None
         analysis_mode = "fast"
 
+    if mode.startswith("Object Detection"):
+        dataset_description = (
+            "COCO · official pretrained general object detection"
+            if selected_model == COCO_DETECTION_MODEL_NAME
+            else "TACO · custom-trained waste detection"
+        )
+        st.caption(f"Detection mode: {dataset_description}. Results depend on the selected model and processing mode.")
+    else:
+        st.caption("Frame classification uses the selected ResNet50 or EfficientNetB0 waste-classification model.")
+
     upload = st.file_uploader("Upload a video file", type=VIDEO_EXTENSIONS, key="vid_upload")
     if not upload:
         st.markdown(
             '<div class="sw-card" style="text-align:center; padding:44px 24px;">'
             '<strong>Upload an MP4, AVI, MOV, or MKV video</strong>'
-            '<p class="sw-muted" style="margin-top:6px;">Sampled frames will be annotated and exported as downloadable MP4 and CSV reports.</p>'
+            '<p class="sw-muted" style="margin-top:6px;">The selected model and analysis mode determine how frames are analyzed. Download annotated MP4 video and CSV results.</p>'
             '</div>',
             unsafe_allow_html=True,
         )
@@ -108,11 +118,14 @@ def render(video_service, cls_models: list[str], analytics, detection_service=No
                     f"{video_meta['width']}×{video_meta['height']} px"
                 )
                 st.video(video_bytes, format="video/mp4")
-                dl_name = (
-                    "annotated_waste_detection.mp4"
-                    if mode.startswith("Object Detection")
-                    else "annotated_waste_classification.mp4"
-                )
+                if mode.startswith("Object Detection"):
+                    dl_name = (
+                        "annotated_object_detection.mp4"
+                        if selected_model == COCO_DETECTION_MODEL_NAME
+                        else "annotated_waste_detection.mp4"
+                    )
+                else:
+                    dl_name = "annotated_waste_classification.mp4"
                 st.download_button("Download Annotated Video", video_bytes, dl_name, "video/mp4")
             else:
                 st.error("Annotated video could not be generated or was empty.")

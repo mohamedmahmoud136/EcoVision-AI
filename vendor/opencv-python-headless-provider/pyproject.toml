@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "opencv-python"
 version = "5.0.0.93"
-description = "Metadata provider that selects opencv-python-headless for Smart Waste AI deployments."
+description = "Metadata provider that selects opencv-python-headless for EcoVision AI deployments."
 requires-python = ">=3.10"
 dependencies = ["opencv-python-headless==5.0.0.93"]
 

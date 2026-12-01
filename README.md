@@ -1,6 +1,7 @@
-# Smart Waste AI
+# EcoVision AI
 
-**Intelligent Waste Classification & Object Detection Platform**
+**Intelligent Computer Vision & Object Detection Platform**<br>
+*See Beyond Objects. Understand the World.*
 
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.11.0%2Bcu128-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
@@ -9,7 +10,7 @@
 [![OpenCV](https://img.shields.io/badge/OpenCV-5.0-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
 [![Tests](https://img.shields.io/badge/pytest-44%20passed-2EA44F)](tests/)
 
-Smart Waste AI is an end-to-end computer vision platform for automated waste sorting and object detection. It unifies 12-class whole-image waste classification (ResNet50 and EfficientNetB0) with custom 60-category TACO litter detection (YOLO11n and YOLO11s) and general 80-category COCO detection (YOLO11s pretrained) inside a dark-themed Streamlit web application supporting single images, batch image exports, and smooth H.264 video analysis.
+EcoVision AI is an intelligent computer vision platform combining waste classification, specialized waste detection, and general object detection through deep learning. It brings together 12-category image classification (ResNet50 and EfficientNetB0), custom-trained TACO waste detection (YOLO11n and YOLO11s), and general object detection with official COCO-pretrained YOLO11s weights. The dark-themed Streamlit application supports single images, batch classification, and video analysis.
 
 ---
 
@@ -33,33 +34,34 @@ Smart Waste AI is an end-to-end computer vision platform for automated waste sor
 
 ## Project Overview
 
-Manual waste sorting is slow, inconsistent, and difficult to scale across diverse recycling streams and outdoor litter environments. Smart Waste AI addresses two distinct visual recognition problems in waste management:
+Manual waste sorting is slow, inconsistent, and difficult to scale across diverse recycling streams and outdoor litter environments. EcoVision AI combines environmental analysis with broader computer vision capabilities:
 
 - **Whole-Image Waste Classification:** Given a single isolated waste item, classify it into one of **12 material/item categories** using fine-tuned convolutional backbones (**ResNet50** and **EfficientNetB0**).
-- **Multi-Object Detection:** Choose custom-trained **Waste Detection (TACO)** with YOLO11s/YOLO11n across 60 litter categories, or **General Object Detection (COCO)** with official YOLO11s weights across 80 general-object categories. Dataset class IDs and names remain separate.
+- **Waste Object Detection:** Choose custom-trained **Waste Detection (TACO)** with YOLO11s/YOLO11n across 60 litter categories.
+- **General Object Detection:** Use official **YOLO11s pretrained on COCO** to recognize 80 general object categories. This model is not custom-trained by this project; COCO and TACO class IDs and names remain separate.
 
-Both pipelines share a unified Streamlit interface with cached model loading (`@st.cache_resource`), EXIF orientation normalization, H.264 browser-compatible video export, and SQLite-backed runtime telemetry.
+Image classification, detection, and video analysis share a unified Streamlit interface with cached model loading (`@st.cache_resource`), EXIF orientation normalization, H.264 browser-compatible video export, and SQLite-backed runtime telemetry.
 
 ---
 
 ## Key Features
 
-The Streamlit application (`app/main.py`) provides six horizontal navigation workspaces:
+The EcoVision AI application (`app/main.py`) provides six horizontal navigation workspaces:
 
 | Workspace | Module | Capabilities |
 |---|---|---|
-| **Overview** | `app/pages/dashboard.py` | Production model readiness summary (ResNet50, EfficientNetB0, YOLO11s, YOLO11n), CUDA/CPU status, held-out test metric preview, and quick-action navigation. |
-| **Classification** | `app/pages/image_classification.py` | Single-image upload (`JPG`, `JPEG`, `PNG`, `BMP`, `WEBP`, `TIF`, `TIFF`), top-1 prediction, top-3 probability breakdown, and optional side-by-side ResNet50 vs. EfficientNetB0 comparison. |
-| **Batch Analysis** | `app/pages/batch_classification.py` | Multi-image classification with per-image predictions, confidence scores, and downloadable CSV summary report. |
+| **Overview** | `app/pages/dashboard.py` | Model readiness summary (ResNet50, EfficientNetB0, custom TACO YOLO11s/YOLO11n), CUDA/CPU status, held-out test metric preview, and workflow cards. |
+| **Image Classification** | `app/pages/image_classification.py` | Single-image upload (`JPG`, `JPEG`, `PNG`, `BMP`, `WEBP`, `TIF`, `TIFF`), top-1 prediction, top-3 probability breakdown, and optional side-by-side ResNet50 vs. EfficientNetB0 comparison. |
+| **Batch Classification** | `app/pages/batch_classification.py` | Multi-image classification with per-image predictions, confidence scores, and downloadable CSV summary report. |
 | **Object Detection** | `app/pages/object_detection.py` | Select **Waste Detection (TACO)** or **General Object Detection (COCO)**, with model-specific class names, confidence threshold, annotated bounding-box image, per-class object counts, and detections table. |
 | **Video Analysis** | `app/pages/video_classification.py` | Unified video pipeline supporting TACO/COCO **Object Detection** with sampled-frame or ByteTrack modes and **Frame Classification (ResNet50 / EfficientNetB0)** on `MP4`, `AVI`, `MOV`, and `MKV` uploads. Preserves original video FPS, frame count, and duration, muxes audio when available, and exports browser-playable H.264 MP4 + CSV reports. |
-| **Model Intelligence** | `app/pages/model_comparison.py` | Held-out test benchmarks for Classification and Detection, per-class metrics tables (12-class and 60-class), confusion matrices, PR/F1/training curves, and runtime inference analytics stored in SQLite. |
+| **Model Intelligence** | `app/pages/model_comparison.py` | Classification and custom TACO detection held-out benchmarks, separate 12-class and 60-category metric views, training/diagnostic charts, the pretrained COCO model profile, and SQLite runtime analytics. |
 
 ---
 
 ## Models and Architecture
 
-Smart Waste AI separates classification and detection into distinct label spaces rather than forcing an unverified mapping between them:
+EcoVision AI keeps classification, TACO detection, and COCO detection in distinct label spaces rather than forcing an unverified mapping between them:
 
 | Task | Model | Architecture / Role | Dataset & Label Space | Checkpoint |
 |---|---|---|---|---|
@@ -250,7 +252,7 @@ Smart-Waste-AI/
 │   ├── classification/               # Dataset audit, EDA, preprocessing, training, image & video inference
 │   ├── detection/                    # COCO audit, cleaning, COCO-to-YOLO, YOLO11 training & inference
 │   └── utils/                        # Shared paths/config and H.264 video encoding helpers
-├── tests/                            # Automated pytest suite (33 tests)
+├── tests/                            # Automated pytest suite (44 tests)
 ├── CLASSIFICATION_FINAL_AUDIT.md
 ├── PROGRESS.md
 ├── README.md
@@ -287,7 +289,7 @@ python -m pytest -v
 
 ## License and Acknowledgments
 
-- **License:** No repository license file has been added yet; all project source code is provided as part of the Smart Waste AI project.
+- **License:** No repository license file has been added yet; all project source code is provided as part of the EcoVision AI project.
 - **Datasets:**
   - **Garbage Classification Dataset** (12 waste classes) — third-party dataset used strictly for model training and evaluation.
   - **TACO (Trash Annotations in Context)** — third-party open litter object detection dataset (60 categories).

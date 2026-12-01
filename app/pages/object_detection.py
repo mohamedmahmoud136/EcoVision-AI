@@ -13,15 +13,20 @@ from app.ui.components import render_section_header
 
 def render(detection_service, available_models: list[str], analytics) -> None:
     render_section_header(
-        "Object Detection Workspace",
-        "Multi-Object Waste Detection (YOLO11)",
-        "Detect objects with the custom-trained TACO model or the COCO-pretrained model.",
+        "Detection Workspace",
+        "Intelligent Object Detection",
+        "Choose between specialized waste detection and general object recognition.",
     )
 
     taco_models = [name for name in available_models if name != COCO_DETECTION_MODEL_NAME]
+    mode_labels = {
+        "Waste Detection (TACO)": "Waste Detection - TACO",
+        "General Object Detection (COCO)": "General Object Detection - COCO",
+    }
     mode = st.radio(
         "Detection mode",
         ("Waste Detection (TACO)", "General Object Detection (COCO)"),
+        format_func=lambda value: mode_labels[value],
         horizontal=True,
         key="det_mode",
     )
@@ -39,12 +44,18 @@ def render(detection_service, available_models: list[str], analytics) -> None:
             key="det_model",
         )
         dataset_name = "TACO"
-        model_description = "Custom-trained waste detector. Existing TACO class IDs and names are preserved."
+        model_description = (
+            "Custom-trained YOLO11 waste detectors developed with the TACO dataset. "
+            "Choose YOLO11n or YOLO11s; TACO class IDs and names remain distinct from COCO."
+        )
     else:
         selected_model = COCO_DETECTION_MODEL_NAME
         dataset_name = "COCO"
-        model_description = "General-purpose YOLO11s pretrained on the 80 COCO object categories."
-        c_model.markdown("**Model**  \nYOLO11s (COCO pretrained)")
+        model_description = (
+            "Detect everyday objects using the official YOLO11s model pretrained on COCO. "
+            "This model is not part of the custom TACO waste-detection training pipeline."
+        )
+        c_model.markdown("**Model**  \nYOLO11s · COCO pretrained")
 
     conf_threshold = c_conf.slider("Confidence threshold", min_value=0.05, max_value=0.95, value=0.25, step=0.05, key="det_conf")
     upload = c_up.file_uploader("Upload an image for detection", type=IMAGE_EXTENSIONS, key="det_image_upload")
@@ -74,7 +85,13 @@ def render(detection_service, available_models: list[str], analytics) -> None:
     ):
         st.write(", ".join(selected_detector.class_names))
 
-    run_clicked = st.button("Detect Waste Objects", type="primary", use_container_width=True, disabled=upload is None, key="det_image_run")
+    run_clicked = st.button(
+        "Detect Waste Objects" if dataset_name == "TACO" else "Detect Objects",
+        type="primary",
+        use_container_width=True,
+        disabled=upload is None,
+        key="det_image_run",
+    )
 
     if not upload:
         st.markdown(
