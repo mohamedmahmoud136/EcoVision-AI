@@ -10,9 +10,11 @@ import pytest
 import torch
 from PIL import Image
 
+import app.config as app_config
 from app.config import (
     COCO_DETECTION_MODEL_NAME,
     COCO_DETECTION_MODEL_SOURCE,
+    DETECTION_MODEL_CHECKPOINTS,
 )
 from app.core.detection_model_manager import (
     DetectionModelLoadError,
@@ -197,29 +199,32 @@ def test_coco_weights_are_ignored_by_git() -> None:
 
 
 def test_streamlit_modes_use_selected_model_and_run_in_cpu_mode(monkeypatch) -> None:
-    load_calls: list[str] = []
+    loaded_sources: list[str] = []
     monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    monkeypatch.delattr(app_config, "COCO_DETECTION_MODEL_NAME")
 
-    def fake_get(self, name: str, device: str | None = None):
-        load_calls.append(name)
-        names = COCO_NAMES if name == COCO_DETECTION_MODEL_NAME else TACO_NAMES
-        return type("FakeDetector", (), {"class_names": list(names.values())})()
+    import ultralytics
 
-    monkeypatch.setattr(DetectionModelManager, "get", fake_get)
+    def create_model(source: str):
+        loaded_sources.append(source)
+        names = COCO_NAMES if source == COCO_DETECTION_MODEL_SOURCE else TACO_NAMES
+        return type("FakeYOLO", (), {"names": names})()
+
+    monkeypatch.setattr(ultralytics, "YOLO", create_model)
     app_main = Path(__file__).resolve().parents[1] / "app" / "main.py"
     app = AppTest.from_file(str(app_main), default_timeout=30).run()
     assert not app.exception
-    assert load_calls == [], "Starting on Overview must not load or download the COCO model."
+    assert loaded_sources == [], "Starting on Overview must not load or download the COCO model."
 
     next(button for button in app.button if button.label == "Object Detection").click().run()
     assert not app.exception
     mode = next(widget for widget in app.radio if widget.label == "Detection mode")
     assert mode.options == ["Waste Detection (TACO)", "General Object Detection (COCO)"]
-    assert load_calls[-1] == "YOLO11s"
+    assert loaded_sources == [str(DETECTION_MODEL_CHECKPOINTS["YOLO11s"].resolve())]
 
     mode.set_value("General Object Detection (COCO)").run()
     assert not app.exception
-    assert load_calls[-1] == COCO_DETECTION_MODEL_NAME
+    assert loaded_sources[-1] == COCO_DETECTION_MODEL_SOURCE
     page_text = "\n".join(widget.value for widget in app.markdown)
     assert "Dataset:** COCO" in page_text
     assert "person, bicycle" in page_text

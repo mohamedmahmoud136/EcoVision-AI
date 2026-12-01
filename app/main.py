@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib
 import sys
 from pathlib import Path
@@ -10,8 +11,19 @@ if _REPO_ROOT not in sys.path:
 
 import streamlit as st
 
-from app.config import ANALYTICS_DB
-from app.core.service_registry import get_detection_model_manager, get_model_manager
+import app.config as app_config
+import app.core.detection_model_manager as detection_model_manager
+import app.core.service_registry as service_registry
+import src.detection.inference as detection_inference
+
+for _mod in (
+    app_config,
+    detection_inference,
+    detection_model_manager,
+    service_registry,
+):
+    importlib.reload(_mod)
+
 from app.pages import (
     batch_classification,
     dashboard,
@@ -41,6 +53,21 @@ for _mod in (
 ):
     importlib.reload(_mod)
 
+
+def _service_code_signature() -> str:
+    digest = hashlib.sha256()
+    for module in (
+        app_config,
+        detection_inference,
+        detection_model_manager,
+        service_registry,
+    ):
+        module_path = Path(module.__file__)
+        digest.update(str(module_path).encode("utf-8"))
+        digest.update(module_path.read_bytes())
+    return digest.hexdigest()
+
+
 st.set_page_config(
     page_title="Smart Waste AI",
     page_icon="♻️",
@@ -50,10 +77,11 @@ st.set_page_config(
 ui_theme.inject_theme()
 
 
-@st.cache_resource
-def get_app_services():
-    manager = get_model_manager()
-    det_manager = get_detection_model_manager()
+# Streamlit hashes this argument so reloaded dependencies invalidate cached services.
+@st.cache_resource(max_entries=1)
+def get_app_services(service_code_signature: str):  # pyright: ignore[reportUnusedParameter]
+    manager = service_registry.get_model_manager()
+    det_manager = service_registry.get_detection_model_manager()
     classifier = ClassificationService(manager)
     detector = DetectionService(det_manager)
     return (
@@ -63,12 +91,14 @@ def get_app_services():
         detector,
         BatchService(classifier),
         VideoService(manager),
-        AnalyticsService(ANALYTICS_DB),
+        AnalyticsService(app_config.ANALYTICS_DB),
         ModelComparisonService(),
     )
 
 
-manager, det_manager, classification, detection, batch, video, analytics, comparison = get_app_services()
+manager, det_manager, classification, detection, batch, video, analytics, comparison = get_app_services(
+    _service_code_signature()
+)
 page = ui_components.render_top_nav("Overview")
 
 available = manager.available_models()
